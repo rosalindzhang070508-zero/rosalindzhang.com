@@ -876,259 +876,295 @@
 
     // ==================== 4. SPECIMEN LAB STATIONS (12 STATIONS) ====================
     const STATIONS = [
-  {
-    "id": "st-open-01",
-    "region": "neck",
-    "title": "第 01 站 · 甲状腺后面的腺体",
-    "orientation": "甲状腺后面观",
-    "clues": [
-      "先找甲状腺两侧叶和中间的峡部。"
-    ],
-    "pinLabel": "小腺体贴在侧叶背面，不能用单一体表标志推定其精确位置。",
-    "options": [
-      "左侧甲状旁腺",
-      "锥状叶",
-      "甲状腺峡",
-      "左侧叶"
-    ],
-    "answerIndex": 0,
-    "answerBilingual": "左侧甲状旁腺",
-    "basis": "先找甲状腺两侧叶和中间的峡部。",
-    "traps": "小腺体贴在侧叶背面，不能用单一体表标志推定其精确位置。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-02",
-    "region": "neck",
-    "title": "第 02 站 · 颈外侧浅静脉",
-    "orientation": "颈外侧浅层",
-    "clues": [
-      "追踪跨过胸锁乳突肌浅面的静脉。"
-    ],
-    "pinLabel": "颈内静脉在颈动脉鞘内，走行更深。",
-    "options": [
-      "面动脉",
-      "耳大神经",
-      "胸锁乳突肌",
-      "颈外静脉"
-    ],
-    "answerIndex": 3,
-    "answerBilingual": "颈外静脉",
-    "basis": "追踪跨过胸锁乳突肌浅面的静脉。",
-    "traps": "颈内静脉在颈动脉鞘内，走行更深。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-03",
-    "region": "thorax",
-    "title": "第 03 站 · 左肺根上方的压迹",
-    "orientation": "左肺内侧面",
-    "clues": [
-      "看左肺内侧面，找肺门上方弯曲的沟。"
-    ],
-    "pinLabel": "主动脉弓沟越过左肺根上方，降主动脉沟向后下延续。",
-    "options": [
-      "主动脉弓沟",
-      "左主支气管",
-      "肺舌",
-      "降主动脉沟"
-    ],
-    "answerIndex": 0,
-    "answerBilingual": "主动脉弓沟",
-    "basis": "看左肺内侧面，找肺门上方弯曲的沟。",
-    "traps": "主动脉弓沟越过左肺根上方，降主动脉沟向后下延续。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-04",
-    "region": "thorax",
-    "title": "第 04 站 · 右肺根上方的压迹",
-    "orientation": "右肺内侧面",
-    "clues": [
-      "定位右肺门，寻找上方跨越的静脉压迹。"
-    ],
-    "pinLabel": "这是奇静脉弓留下的沟，可与左肺的主动脉弓沟对照。",
-    "options": [
-      "斜裂",
-      "肺静脉",
-      "右主支气管",
-      "奇静脉沟"
-    ],
-    "answerIndex": 3,
-    "answerBilingual": "奇静脉沟",
-    "basis": "定位右肺门，寻找上方跨越的静脉压迹。",
-    "traps": "这是奇静脉弓留下的沟，可与左肺的主动脉弓沟对照。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-05",
-    "region": "abdomen",
-    "title": "第 05 站 · 肝门与肝蒂",
-    "orientation": "肝门与肝外胆道",
-    "clues": [
-      "追踪汇集腹腔消化器官静脉血进入肝的血管。"
-    ],
-    "pinLabel": "肝门静脉与胆管、肝动脉同走，但通常在后二者后方。",
-    "options": [
-      "肝门静脉",
-      "肝左、右管",
-      "胆总管",
-      "胆囊"
-    ],
-    "answerIndex": 0,
-    "answerBilingual": "肝门静脉",
-    "basis": "追踪汇集腹腔消化器官静脉血进入肝的血管。",
-    "traps": "肝门静脉与胆管、肝动脉同走，但通常在后二者后方。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-06",
-    "region": "abdomen",
-    "title": "第 06 站 · 肝胆三角",
-    "orientation": "肝门与肝外胆道",
-    "clues": [
-      "从胆囊颈回看通向胆囊的动脉小支。"
-    ],
-    "pinLabel": "分清供血的胆囊动脉和引流胆汁的胆囊管。",
-    "options": [
-      "肝门静脉",
-      "胆囊动脉",
-      "肝左、右管",
-      "胆囊"
-    ],
-    "answerIndex": 1,
-    "answerBilingual": "胆囊动脉",
-    "basis": "从胆囊颈回看通向胆囊的动脉小支。",
-    "traps": "分清供血的胆囊动脉和引流胆汁的胆囊管。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-07",
-    "region": "abdomen",
-    "title": "第 07 站 · 胰颈后的静脉汇合",
-    "orientation": "胰腺后方血管实物图",
-    "clues": [
-      "从脾侧追踪横行到肝门静脉汇合点的静脉。"
-    ],
-    "pinLabel": "沿血管追踪汇合前后的命名变化，辨别邻近的脾动脉。",
-    "options": [
-      "肝门静脉",
-      "脾静脉",
-      "肾静脉",
-      "下腔静脉"
-    ],
-    "answerIndex": 1,
-    "answerBilingual": "脾静脉",
-    "basis": "从脾侧追踪横行到肝门静脉汇合点的静脉。",
-    "traps": "沿血管追踪汇合前后的命名变化，辨别邻近的脾动脉。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-08",
-    "region": "upper",
-    "title": "第 08 站 · 腋窝内的臂丛分层",
-    "orientation": "左腋窝前面观",
-    "clues": [
-      "找到根、干向远端延续的神经结构。"
-    ],
-    "pinLabel": "臂丛的束与腋动脉第二段的位置关系是命名依据。",
-    "options": [
-      "臂丛束",
-      "前锯肌",
-      "臂丛根与干",
-      "锁骨下静脉断端"
-    ],
-    "answerIndex": 0,
-    "answerBilingual": "臂丛束",
-    "basis": "找到根、干向远端延续的神经结构。",
-    "traps": "臂丛的束与腋动脉第二段的位置关系是命名依据。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-09",
-    "region": "upper",
-    "title": "第 09 站 · 肩胛后区与腋神经",
-    "orientation": "肩胛后区",
-    "clues": [
-      "沿四边孔附近的神经走向小圆肌。"
-    ],
-    "pinLabel": "旋肱后动脉与腋神经相伴，旋肩胛血管经三边孔。",
-    "options": [
-      "旋肱后动脉",
-      "旋肩胛血管",
-      "腋神经至小圆肌的支",
-      "冈上肌"
-    ],
-    "answerIndex": 2,
-    "answerBilingual": "腋神经至小圆肌的支",
-    "basis": "沿四边孔附近的神经走向小圆肌。",
-    "traps": "旋肱后动脉与腋神经相伴，旋肩胛血管经三边孔。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-10",
-    "region": "upper",
-    "title": "第 10 站 · 腕管内的神经",
-    "orientation": "腕掌侧深层",
-    "clues": [
-      "由腕掌侧寻找屈肌支持带深面的神经。"
-    ],
-    "pinLabel": "尺神经经腕尺管，位置不同。",
-    "options": [
-      "正中神经",
-      "桡动脉",
-      "指浅屈肌",
-      "桡侧腕屈肌腱"
-    ],
-    "answerIndex": 0,
-    "answerBilingual": "正中神经",
-    "basis": "由腕掌侧寻找屈肌支持带深面的神经。",
-    "traps": "尺神经经腕尺管，位置不同。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-11",
-    "region": "lower",
-    "title": "第 11 站 · 股三角外侧的神经",
-    "orientation": "左侧股三角",
-    "clues": [
-      "从腹股沟韧带下方辨认股动静脉，寻找其外侧的神经。"
-    ],
-    "pinLabel": "从外向内为股神经、股动脉、股静脉和股管。",
-    "options": [
-      "股神经",
-      "耻骨肌",
-      "缝匠肌",
-      "股静脉"
-    ],
-    "answerIndex": 0,
-    "answerBilingual": "股神经",
-    "basis": "从腹股沟韧带下方辨认股动静脉，寻找其外侧的神经。",
-    "traps": "从外向内为股神经、股动脉、股静脉和股管。",
-    "source": "标本图来源及许可见图注。"
-  },
-  {
-    "id": "st-open-12",
-    "region": "lower",
-    "title": "第 12 站 · 膝后区与腘窝血管",
-    "orientation": "膝关节后面观",
-    "clues": [
-      "从膝后面在关节囊附近找到下行的主血管。"
-    ],
-    "pinLabel": "腘动脉通常比腘静脉与胫神经位置更深。",
-    "options": [
-      "半膜肌",
-      "腘斜韧带",
-      "腓骨头",
-      "腘动脉"
-    ],
-    "answerIndex": 3,
-    "answerBilingual": "腘动脉",
-    "basis": "从膝后面在关节囊附近找到下行的主血管。",
-    "traps": "腘动脉通常比腘静脉与胫神经位置更深。",
-    "source": "标本图来源及许可见图注。"
-  }
-];
+      {
+        id: `st-01`,
+        region: `neck`,
+        title: `第 01 站 · 颈部手术与甲状旁腺区`,
+        orientation: `正面观（已切开舌骨下肌群，将甲状腺左侧叶向内前方牵拉暴露其后外侧沟）`,
+        clues: [
+          `该神经纵行于气管食管沟 Tracheoesophageal groove 内`,
+          `在甲状腺侧叶下极深面，与一条来自锁骨下动脉甲状颈干的动脉分支呈直角或锐角交叉`,
+          `最终在环甲关节后方穿入喉内`
+        ],
+        pinLabel: `解剖针定位：气管食管沟内与甲状腺下动脉交叉之白色神经束`,
+        diagramType: `neck-rln`,
+        options: [
+          `喉返神经 Recurrent laryngeal nerve`,
+          `喉上神经外支 External branch of superior laryngeal nerve`,
+          `迷走神经主干 Vagus nerve trunk`,
+          `颈交感干 Cervical sympathetic trunk`
+        ],
+        answerIndex: 0,
+        answerBilingual: `喉返神经 Recurrent laryngeal nerve`,
+        basis: `位于气管与食管之间的沟内，紧贴甲状腺侧叶背侧上行入喉，与甲状腺下动脉交叉是术中辨认和保护的核心标志。`,
+        traps: `容易与“喉上神经外支”（行于甲状腺上极附近伴甲状腺上动脉下行）及“颈交感干”（位于椎前筋膜深面、颈动脉鞘后方脊柱旁）混淆。`,
+        source: `《局部解剖学（第10版）.pdf》第二章颈前区甲状腺毗邻；《12.甲状腺及颈根部.pptx》；《解剖实物图.pdf》待核对`
+      },
+      {
+        id: `st-02`,
+        region: `neck`,
+        title: `第 02 站 · 胸锁乳突肌深面血管神经鞘`,
+        orientation: `颈前外侧观（翻开胸锁乳突肌，暴露C5平面筋膜鞘并纵行剪开其前壁）`,
+        clues: [
+          `该结构居鞘内后外侧或前外侧（在鞘下部位于前外侧，上部位于后外侧）`,
+          `壁薄、管径粗大、呈暗蓝色，内侧伴行搏动性粗大动脉`,
+          `二者之间的后方夹有一条粗大白色纵行神经`
+        ],
+        pinLabel: `解剖针定位：C6平面颈动脉鞘内位于最前外侧的粗大静脉`,
+        diagramType: `neck-sheath`,
+        options: [
+          `颈外静脉 External jugular vein`,
+          `颈内静脉 Internal jugular vein`,
+          `锁骨下静脉 Subclavian vein`,
+          `甲状腺下静脉 Inferior thyroid vein`
+        ],
+        answerIndex: 1,
+        answerBilingual: `颈内静脉 Internal jugular vein`,
+        basis: `颈动脉鞘下部结构排列为“前外侧颈内静脉、后内侧颈总动脉、二者之间后外方为迷走神经”；颈外静脉则位于浅筋膜内胸锁乳突肌表面，不在颈动脉鞘内。`,
+        traps: `易与浅层的“颈外静脉”混淆——判断关键在于是否包绕在胸锁乳突肌深面的颈动脉鞘内且直接伴行颈总动脉。`,
+        source: `《局部解剖学（第10版）.pdf》第二章颈动脉鞘及其内容；《8.颈前区、胸锁乳突肌区-韦玉兵.pdf》；《12.29局解实验考.pdf》待核对`
+      },
+      {
+        id: `st-03`,
+        region: `thorax`,
+        title: `第 03 站 · 纵隔左侧面观（动脉侧）`,
+        orientation: `左侧面观（去除左肺，以左肺根为中央定位点）`,
+        clues: [
+          `该神经沿上纵隔左侧主动脉弓左前方下行`,
+          `在肺根后方继续下行参与肺丛与食管前丛`,
+          `于主动脉弓下方发出一条反折上行的分支绕动脉韧带`
+        ],
+        pinLabel: `解剖针定位：跨过主动脉弓左前方并向左肺根后方下行的粗神经`,
+        diagramType: `thorax-left`,
+        options: [
+          `左膈神经 Left phrenic nerve`,
+          `左迷走神经 Left vagus nerve`,
+          `左胸交感干 Left sympathetic trunk`,
+          `左内脏大神经 Left greater splanchnic nerve`
+        ],
+        answerIndex: 1,
+        answerBilingual: `左迷走神经 Left vagus nerve`,
+        basis: `记住肺根前后神经定位口诀“前膈后迷”：左膈神经伴心包膈血管走在肺根前方贴心包侧壁下行；左迷走神经经肺根后方下行，并在主动脉弓下发出左喉返神经。`,
+        traps: `最易与“左膈神经”混淆；若题目指出行于心包侧壁、肺根前方且伴心包膈血管，才选左膈神经。`,
+        source: `《局部解剖学（第10版）.pdf》第三章纵隔左侧面观（图3-17）；《13.胸腔.pptx》；《解剖实物图.pdf》待核对`
+      },
+      {
+        id: `st-04`,
+        region: `thorax`,
+        title: `第 04 站 · 纵隔右侧面观（静脉侧）`,
+        orientation: `右侧面观（去除右肺，观察右肺根上方钩绕结构）`,
+        clues: [
+          `位于后纵隔脊柱右侧上行至第4~5胸椎高度`,
+          `向前弓形跨过右肺根上方`,
+          `最终注入上腔静脉后壁`
+        ],
+        pinLabel: `解剖针定位：呈弓形向前跨过右肺根上方并汇入上腔静脉的粗大静脉`,
+        diagramType: `thorax-right`,
+        options: [
+          `右头臂静脉 Right brachiocephalic vein`,
+          `奇静脉弓 Arch of azygos vein`,
+          `右上肺静脉 Right superior pulmonary vein`,
+          `胸导管 Thoracic duct`
+        ],
+        answerIndex: 1,
+        answerBilingual: `奇静脉弓 Arch of azygos vein`,
+        basis: `在纵隔右侧面观中，奇静脉沿胸椎体右侧上行，至第4胸椎体高度向前弯成奇静脉弓，跨过右肺根上方注入上腔静脉，与左侧主动脉弓跨过左肺根上方形成鲜明对比。`,
+        traps: `易与“右上肺静脉”（位于右肺根内部最前下方、直接入左心房）及“右头臂静脉”（位于上纵隔上方偏前汇合成上腔静脉，不跨肺根）混淆。`,
+        source: `《局部解剖学（第10版）.pdf》第三章纵隔右侧面观（图3-18）；《13.胸腔.pptx》；《奈特图谱_02.pdf》待核对`
+      },
+      {
+        id: `st-05`,
+        region: `abdomen`,
+        title: `第 05 站 · 肝门与小网膜右侧游离缘`,
+        orientation: `结肠上区前面观（将肝向上牵开，撕开肝十二指肠韧带腹膜并解剖其内部管道）`,
+        clues: [
+          `位于肝十二指肠韧带内部`,
+          `在胆总管的左前方、胆囊管的左侧，呈纵行搏动性分支向肝门上行`,
+          `上方发出左、右支入肝门`
+        ],
+        pinLabel: `解剖针定位：肝十二指肠韧带内居左前方、分出左右支入肝门的动脉`,
+        diagramType: `abd-lig`,
+        options: [
+          `胃十二指肠动脉 Gastroduodenal artery`,
+          `肝固有动脉 Proper hepatic artery`,
+          `肝门静脉 Hepatic portal vein`,
+          `脾动脉 Splenic artery`
+        ],
+        answerIndex: 1,
+        answerBilingual: `肝固有动脉 Proper hepatic artery`,
+        basis: `肝十二指肠韧带三结构严格遵循“右胆、左动、后门脉”：胆总管在右前方，肝固有动脉在左前方，粗大壁薄的肝门静脉在二者后方。`,
+        traps: `易与“肝总动脉”（在韧带左下缘未分出胃十二指肠动脉之前）或“胃十二指肠动脉”（向下行经十二指肠上部后方）混淆。`,
+        source: `《局部解剖学（第10版）.pdf》第四章腹部（解剖肝十二指肠韧带）；《14.结肠上区.pptx》；《12.29局解实验考.pdf》待核对`
+      },
+      {
+        id: `st-06`,
+        region: `abdomen`,
+        title: `第 06 站 · 胆道手术关键三角区`,
+        orientation: `肝下面观（向上翻起肝右叶，显露胆囊管与肝总管夹角）`,
+        clues: [
+          `该血管穿行于胆囊管、肝总管与肝脏面围成的三角形间隙内`,
+          `多起自肝右动脉`,
+          `最终行向胆囊颈与胆囊体供血`
+        ],
+        pinLabel: `解剖针定位：行经胆囊三角（Calot三角）内部的小动脉分支`,
+        diagramType: `abd-calot`,
+        options: [
+          `胆囊动脉 Cystic artery`,
+          `胃右动脉 Right gastric artery`,
+          `胰十二指肠上动脉 Superior pancreaticoduodenal artery`,
+          `肝左动脉 Left hepatic artery`
+        ],
+        answerIndex: 0,
+        answerBilingual: `胆囊动脉 Cystic artery`,
+        basis: `胆囊三角（Calot三角）由胆囊管、肝总管和肝脏面构成，是临床胆囊切除术寻找并结扎胆囊动脉的标志；胆囊动脉多起自肝右动脉穿过该三角。`,
+        traps: `若题目问“该三角的境界”需选胆囊管+肝总管+肝脏面（注意不是胆总管！）；易把发源动脉肝右动脉当成穿行小分支本身。`,
+        source: `《局部解剖学（第10版）.pdf》第四章腹部（解剖肝外胆道与胆囊）；《14.结肠上区.pptx》；《解剖实物图.pdf》待核对`
+      },
+      {
+        id: `st-07`,
+        region: `abdomen`,
+        title: `第 07 站 · 胰颈后方大静脉汇合处`,
+        orientation: `结肠上区深部观（游离胃及横结肠，在胰腺后方分离腹后壁结缔组织）`,
+        clues: [
+          `该静脉沿胰腺后面右行，沿途接纳肠系膜下静脉`,
+          `在胰颈后方与垂直上行的肠系膜上静脉汇合`,
+          `共同形成进入肝十二指肠韧带的粗大静脉干`
+        ],
+        pinLabel: `解剖针定位：行于胰腺后方、与肠系膜上静脉汇合成肝门静脉的水平静脉`,
+        diagramType: `abd-portal`,
+        options: [
+          `肝门静脉 Hepatic portal vein`,
+          `脾静脉 Splenic vein`,
+          `肾静脉 Renal vein`,
+          `下腔静脉 Inferior vena cava`
+        ],
+        answerIndex: 1,
+        answerBilingual: `脾静脉 Splenic vein`,
+        basis: `脾动脉沿胰上缘迂曲走行，而脾静脉则走行于胰腺后面的沟内（不迂曲），在胰颈后方与肠系膜上静脉汇合形成肝门静脉。`,
+        traps: `注意区分“脾动脉（胰上缘迂曲）”与“脾静脉（胰后面直行）”，以及不要把汇合前的脾静脉直接误认成汇合后的“肝门静脉”。`,
+        source: `《局部解剖学（第10版）.pdf》第四章腹部（解剖胰、十二指肠与脾血管）；《14.结肠上区.pptx》；《奈特图谱_02.pdf》待核对`
+      },
+      {
+        id: `st-08`,
+        region: `upper`,
+        title: `第 08 站 · 腋窝前壁深层与胸小肌上缘`,
+        orientation: `右侧胸前区与腋窝前面观（翻开胸大肌，显露胸小肌及其上缘韧带样筋膜）`,
+        clues: [
+          `该静脉起自手背静脉网桡侧，沿臂部肱二头肌外侧沟上行`,
+          `经三角肌胸大肌间沟至锁骨下窝`,
+          `在此处穿经锁胸筋膜注入腋静脉`
+        ],
+        pinLabel: `解剖针定位：经三角肌胸大肌间沟穿锁胸筋膜入腋静脉的浅静脉`,
+        diagramType: `upper-clavipect`,
+        options: [
+          `贵要静脉 Basilic vein`,
+          `头静脉 Cephalic vein`,
+          `胸肩峰静脉 Thoracoacromial vein`,
+          `肱静脉 Brachial vein`
+        ],
+        answerIndex: 1,
+        answerBilingual: `头静脉 Cephalic vein`,
+        basis: `穿经锁胸筋膜的四结构为：头静脉、胸肩峰动脉（及静脉）、胸外侧神经与淋巴管；其中头静脉行于三角肌胸大肌间沟（外侧），穿锁胸筋膜汇入腋静脉第1段。`,
+        traps: `贵要静脉行于臂内侧沟中点穿深筋膜注入肱静脉或续为腋静脉，不经三角肌胸大肌间沟，也不穿锁胸筋膜！`,
+        source: `《2.腋窝.pptx》；《局部解剖学（第10版）.pdf》第七章上肢；《解剖实物图.pdf》待核对`
+      },
+      {
+        id: `st-09`,
+        region: `upper`,
+        title: `第 09 站 · 肩胛后区与肱骨外科颈`,
+        orientation: `右肩胛区后面观（切断并向外翻开三角肌，暴露小圆肌、大圆肌与肱三头肌长头）`,
+        clues: [
+          `由小圆肌下缘、大圆肌上缘、肱三头肌长头外侧缘与肱骨外科颈围成`,
+          `从该孔穿出后立即绕肱骨外科颈向后外行`,
+          `与旋肱后动脉伴行，分支支配三角肌和小圆肌`
+        ],
+        pinLabel: `解剖针定位：穿出四边孔并绕肱骨外科颈进入三角肌深面的粗神经`,
+        diagramType: `upper-quad`,
+        options: [
+          `桡神经 Radial nerve`,
+          `肩胛上神经 Suprascapular nerve`,
+          `腋神经 Axillary nerve`,
+          `肌皮神经 Musculocutaneous nerve`
+        ],
+        answerIndex: 2,
+        answerBilingual: `腋神经 Axillary nerve`,
+        basis: `四边孔穿行结构为腋神经与旋肱后动脉；三边孔穿行旋肩胛动脉。腋神经分支支配三角肌和小圆肌，皮支为臂外侧上皮神经分布于三角肌区皮肤。`,
+        traps: `容易与下方绕肱骨中段后面进入肱骨肌管的“桡神经”混淆；看清位置是在大圆肌上方（四边孔）还是大圆肌下方（肱骨肌管）。`,
+        source: `《局部解剖学（第10版）.pdf》第七章（解剖四边孔中的腋神经）；《5.上肢后面.pptx》；《12.29局解实验考.pdf》待核对`
+      },
+      {
+        id: `st-10`,
+        region: `upper`,
+        title: `第 10 站 · 前臂后区浅深层肌之间`,
+        orientation: `右前臂后面观（剥除深筋膜，牵开指伸肌与尺侧腕伸肌，显露深层旋后肌下缘）`,
+        clues: [
+          `由桡神经深支穿旋后肌后延续而来`,
+          `在旋后肌下缘出现，伴骨间后动脉下行于前臂后群浅、深两层肌之间`,
+          `主要发出肌支支配前臂伸肌群（不包含桡侧腕长伸肌）`
+        ],
+        pinLabel: `解剖针定位：穿旋后肌后行于前臂后群浅深层肌肉之间的神经束`,
+        diagramType: `upper-pin`,
+        options: [
+          `桡神经浅支 Superficial branch of radial nerve`,
+          `骨间后神经 Posterior interosseous nerve`,
+          `骨间前神经 Anterior interosseous nerve`,
+          `前臂后皮神经 Posterior cutaneous nerve of forearm`
+        ],
+        answerIndex: 1,
+        answerBilingual: `骨间后神经 Posterior interosseous nerve`,
+        basis: `骨间后神经即桡神经深支穿旋后肌后的延续，与骨间后动脉伴行构成骨间后血管神经束，走行于后群浅深两层肌肉之间。`,
+        traps: `桡神经浅支行于前臂前面肱桡肌深面（纯感觉支），至前臂下1/3转至手背，不穿旋后肌也不进入前臂后群肌间隙。`,
+        source: `《3.上肢后面-韦玉兵.pdf》（前臂后区）；《局部解剖学（第10版）.pdf》第七章；《奈特图谱_03.pdf》待核对`
+      },
+      {
+        id: `st-11`,
+        region: `lower`,
+        title: `第 11 站 · 臀部梨状肌下孔结构`,
+        orientation: `左臀部后面观（切断臀大肌并翻开，暴露梨状肌及其上下缘）`,
+        clues: [
+          `位于梨状肌下孔的最外侧，粗大扁平`,
+          `经大转子与坐骨结节连线中点深面垂直下行至股后区`,
+          `通常在腘窝上角分为胫神经与腓总神经`
+        ],
+        pinLabel: `解剖针定位：出梨状肌下孔最外侧的粗大扁平神经干`,
+        diagramType: `lower-sciatic`,
+        options: [
+          `股后皮神经 Posterior femoral cutaneous nerve`,
+          `臀下神经 Inferior gluteal nerve`,
+          `坐骨神经 Sciatic nerve`,
+          `阴部神经 Pudendal nerve`
+        ],
+        answerIndex: 2,
+        answerBilingual: `坐骨神经 Sciatic nerve`,
+        basis: `梨状肌下孔穿行结构由外向内依次为：坐骨神经（最粗大、最外侧）→ 股后皮神经 → 臀下神经 → 臀下血管 → 阴部内血管 → 阴部神经。`,
+        traps: `股后皮神经紧贴坐骨神经浅面或内侧下行，但明显较细（纯皮神经）；阴部神经居最内侧且迅速绕坐骨棘经坐骨小孔离开臀部。`,
+        source: `《6.臀部及股后区.pptx》；《局部解剖学（第10版）.pdf》第八章臀部；《解剖实物图.pdf》待核对`
+      },
+      {
+        id: `st-12`,
+        region: `lower`,
+        title: `第 12 站 · 内踝后方踝管排列`,
+        orientation: `右踝内侧面观（切开内踝与跟骨之间的屈肌支持带，由前向后依次辨认肌腱与血管神经）`,
+        clues: [
+          `位于内踝后方踝管内，处于趾长屈肌腱的后方、拇长屈肌腱的前方`,
+          `伴行两条同名静脉和粗大白色神经（主干入足底分为足底内、外侧动脉与神经）`,
+          `体表在内踝与跟腱之间可触及其动脉搏动`
+        ],
+        pinLabel: `解剖针定位：踝管内位于趾长屈肌腱与拇长屈肌腱之间的血管神经束`,
+        diagramType: `lower-tarsal`,
+        options: [
+          `大隐静脉与隐神经 Great saphenous v. & saphenous n.`,
+          `胫后动静脉与胫神经 Posterior tibial vessels & tibial n.`,
+          `腓动脉与腓肠神经 Fibular a. & sural n.`,
+          `胫前动脉与腓深神经 Anterior tibial a. & deep fibular n.`
+        ],
+        answerIndex: 1,
+        answerBilingual: `胫后动静脉与胫神经 Posterior tibial vessels & tibial n.`,
+        basis: `踝管结构由前向后严格为：胫骨后肌腱(T) → 趾长屈肌腱(D) → 胫后动静脉及胫神经(VAN) → 拇长屈肌腱(H)。内踝前方才是大隐静脉，外踝后方才是小隐静脉与腓肠神经。`,
+        traps: `易将“大隐静脉”（走在内踝前方）或“腓动脉”（走在外踝后方，于拇长屈肌与腓骨之间下行终于外踝支）误认入内踝后方踝管。`,
+        source: `《局部解剖学（第10版）.pdf》第八章小腿后区及踝部（图8-22）；《下肢中文.pdf》；《12.29局解实验考.pdf》待核对`
+      }
+    ];
 
     // ==================== 5. QUESTION BANK (26 QUESTIONS: A1/A2/A3/B1/SPECIMEN/SHORT) ====================
     const QUESTIONS = [
