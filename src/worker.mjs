@@ -102,6 +102,12 @@ export default {async fetch(request,env,ctx){
  path=path.replace(/\/{2,}/g,'/');
  const isPrivate=/^\/private(?:\/|$)/.test(path);
  if(!['GET','HEAD'].includes(request.method))return secure(new Response('Method not allowed',{status:405}),isPrivate);
+ if(url.hostname==='www.rosalindzhang.com'){
+  const canonicalUrl=new URL('https://rosalindzhang.com');
+  canonicalUrl.pathname=url.pathname;
+  canonicalUrl.search=url.search;
+  return secure(Response.redirect(canonicalUrl,308),isPrivate);
+ }
  if(isPrivate){
   const cfg=settings(env);
   if(!cfg)return secure(new Response('私人工作台尚未启用：请先完成 Cloudflare Access 配置。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}}),true);

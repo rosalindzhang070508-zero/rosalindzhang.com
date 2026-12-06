@@ -1,5 +1,5 @@
 {
-  "name": "rosalindzhang-com",
+  "name": "rosalindzhang-personal-site",
   "main": "src/worker.mjs",
   "compatibility_date": "2026-10-29",
   "workers_dev": false,
@@ -19,6 +19,10 @@
     {
       "pattern": "rosalindzhang.com/*",
       "zone_name": "rosalindzhang.com"
+    },
+    {
+      "pattern": "www.rosalindzhang.com",
+      "custom_domain": true
     }
   ]
 }
