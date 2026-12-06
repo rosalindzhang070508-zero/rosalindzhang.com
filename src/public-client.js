@@ -39,4 +39,75 @@ setInterval(refreshVisibleNews,60*1000);
 document.addEventListener('visibilitychange',refreshVisibleNews);
 window.addEventListener('pageshow',refreshVisibleNews);
 window.addEventListener('online',()=>{if(!document.hidden)void refreshNews();});
-document.querySelectorAll('[data-work-filter]').forEach(button=>button.addEventListener('click',()=>{const value=button.dataset.workFilter;document.querySelectorAll('[data-work-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));document.querySelectorAll('[data-work-category]').forEach(card=>{card.hidden=value!=='全部'&&card.dataset.workCategory!==value;});}));
+
+function setupWorkDeck(deck) {
+  const gallery = deck.querySelector('[data-work-gallery]');
+  const cards = [...gallery.querySelectorAll('[data-work-category]')];
+  if (!cards.length) return;
+
+  const filters = [...deck.querySelectorAll('[data-work-filter]')];
+  const status = deck.querySelector('[data-work-position]');
+  let matches = cards;
+  let current = 0;
+  let touchStart;
+
+  function showCard(direction = '') {
+    const selected = matches[current];
+    const moveFocus = gallery.contains(document.activeElement) && !selected.contains(document.activeElement);
+    for (const card of cards) {
+      card.hidden = card !== selected;
+      delete card.dataset.workMotion;
+    }
+    if (direction) selected.dataset.workMotion = direction;
+    gallery.dataset.workDepth = String(Math.min(2, matches.length - 1));
+    status.value = `${current + 1} / ${matches.length}`;
+    if (moveFocus) selected.querySelector('a').focus({preventScroll:true});
+  }
+
+  function turn(step) {
+    if (matches.length < 2) return;
+    current = (current + step + matches.length) % matches.length;
+    showCard(step > 0 ? 'next' : 'previous');
+  }
+
+  for (const button of filters) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const category = button.dataset.workFilter;
+      matches = category === '全部' ? cards : cards.filter(card => card.dataset.workCategory === category);
+      for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+      current = 0;
+      showCard();
+    });
+  }
+  for (const button of deck.querySelectorAll('[data-work-turn]')) {
+    button.addEventListener('click', () => turn(Number(button.dataset.workTurn)));
+  }
+  deck.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    turn(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  gallery.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  gallery.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const {clientX,clientY} = event.changedTouches[0];
+    const dx = clientX - touchStart.clientX;
+    const dy = clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.4 * Math.abs(dy) && event.cancelable) {
+      event.preventDefault();
+      turn(dx < 0 ? 1 : -1);
+    }
+  }, {passive:false});
+
+  showCard();
+  deck.classList.add('is-stacked');
+  deck.querySelector('[data-work-filters]').hidden = false;
+  deck.querySelector('[data-work-nav]').hidden = false;
+}
+
+const workDeck = document.querySelector('[data-work-deck]');
+if (workDeck) setupWorkDeck(workDeck);
