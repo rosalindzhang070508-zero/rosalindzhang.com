@@ -308,6 +308,22 @@ function indexPanel(items, currentId, action, title, summary, statusFor) {
     }).join('')}</div></aside>`;
 }
 
+function stationAnswerFigure(station) {
+  const plate = STATION_FIGURES[station.id];
+  if (!plate) return '';
+  const kind = plate.media === 'photo' ? '实物标本' : '图谱模式图';
+  const [x, y] = plate.marker;
+  return `<figure class="station-figure">
+    <div class="drill-board"${plate.figureWidth ? ` style="--figure-width:${plate.figureWidth}px"` : ''}>
+      <img src="${escapeHtml(plate.image)}"${plate.imageWidth && plate.imageHeight ? ` width="${plate.imageWidth}" height="${plate.imageHeight}"` : ''} alt="${escapeHtml(`${kind}，标记处为${station.answerBilingual}`)}" decoding="async">
+      <span class="station-pin" aria-hidden="true" style="left:${x}%;top:${y}%"></span>
+    </div>
+    <figcaption><strong>${escapeHtml(`${kind} · ${station.answerBilingual}`)}</strong>
+      ${plate.context ? `<span>${escapeHtml(plate.context)}</span>` : ''}
+      <small>${escapeHtml(plate.source)}</small></figcaption>
+  </figure>`;
+}
+
 function renderStations() {
   const list = currentStations();
   const position = Math.max(0, list.findIndex(item => item.id === state.currentStation));
@@ -319,6 +335,7 @@ function renderStations() {
   const revealed = record.revealed ? `
     <div class="result ${record.pick === null ? 'neutral' : correct ? '' : 'bad'}">
       <h3>${escapeHtml(station.answerBilingual)}</h3>
+      ${stationAnswerFigure(station)}
       <p><strong>辨认依据</strong> ${escapeHtml(station.basis)}</p>
       <p><strong>易混点</strong> ${escapeHtml(station.traps)}</p>
       ${atlasReferences(station)}

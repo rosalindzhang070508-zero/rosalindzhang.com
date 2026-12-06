@@ -1,5 +1,5 @@
 import {renderPortfolio,portfolioStyles} from './portfolio.mjs';
-import fs from 'node:fs';import path from 'node:path';import {marked} from 'marked';import sanitizeHtml from 'sanitize-html';
+import fs from 'node:fs';import {marked} from 'marked';import sanitizeHtml from 'sanitize-html';
 const out='public';fs.mkdirSync(out,{recursive:true});fs.mkdirSync(out+'/private',{recursive:true});
 // index.html is the maintained public source; source/original.html is retained as a snapshot only.
 let html=fs.readFileSync('index.html','utf8');
@@ -43,7 +43,8 @@ fs.writeFileSync(out+'/site.css',css+'\n'+extra+'\n'+newsStyles+'\n'+folderStyle
 // Landscape photos by Francesco Ungaro (usRKL5Xewkk) and Anya Chernykh (Cjw8SCMe8gA), Unsplash License.
 fs.cpSync('src/landscapes',out+'/landscapes',{recursive:true});
 fs.cpSync('src/anatomy',out+'/study/anatomy',{recursive:true});
-for(const f of fs.readdirSync('.').filter(x=>x.endsWith('.pdf')))fs.copyFileSync(f,out+'/'+f);
+for(const retired of ['histology-circulation-immune.pdf','histology-connective-tissue-rosalind.pdf','histology-muscle-nerve-Rosalind.pdf','histology-muscle-nerve-rosalind.pdf'])fs.rmSync(`${out}/${retired}`,{force:true});
+fs.cpSync('src/histology',out+'/histology',{recursive:true});
 fs.copyFileSync('learning-source/L01-Brookfield.wav',out+'/private/L01-Brookfield.wav');
 const notes=['01 听力.md','02 阅读.md','03 翻译.md','04 写作.md'];
 function render(md){md=md.replace(/!\[\[.*?L01-Brookfield.wav\]\]/g,'<audio controls preload="none" src="/private/L01-Brookfield.wav"></audio>').replace(/\[\[.*?\|([^\]]+)\]\]/g,'$1（在下方草稿区作答）').replace(/<iframe[\s\S]*?<\/iframe>/g,'');

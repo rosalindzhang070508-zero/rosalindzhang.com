@@ -134,6 +134,10 @@ summary { font-weight: 700; }
 .drill-card { max-width: 880px; width: 100%; justify-self: center; overflow-wrap: anywhere; }
 .drill-board { position: relative; margin: 0 auto; width: min(100%, var(--figure-width, 650px)); }
 .drill-board > svg, .drill-board > img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.station-figure { margin: 12px 0 18px; }
+.station-figure figcaption { display: grid; justify-items: center; gap: 3px; margin-top: 8px; text-align: center; }
+.station-figure figcaption small { color: var(--on-surface-variant); }
+.station-pin { position: absolute; width: 19px; height: 19px; transform: translate(-50%,-50%); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px #092936; pointer-events: none; }
 .drill-pin { position: absolute; transform: translate(-50%, -50%); width: 29px; height: 29px; display: grid; place-items: center;
   border: 2px solid #fff; border-radius: 50%; background: #24134a; color: #fff; font-size: .77rem; font-weight: 750;
   box-shadow: 0 0 0 1px #24134a; cursor: pointer; padding: 0; }
