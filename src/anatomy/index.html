@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>局部解剖学期末复习</title>
+  <link rel="stylesheet" href="./anatomy.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到复习区</a>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>局部解剖学期末复习</h1>
+        <p>颈部、胸部、腹部、上肢、下肢</p>
+        <div class="actions">
+          <button class="button hero-button" type="button" data-action="resume" id="resume-button">开始复习</button>
+          <a href="../../#anatomy-review" class="home-link" id="home-link" hidden>返回个人站</a>
+        </div>
+      </div>
+      <div class="hero-progress" aria-label="复习进度">
+        <div class="progress-grid">
+          <div><span>已掌握知识卡</span><strong id="progress-guide">0 / 22</strong></div>
+          <div><span>答对的考站</span><strong id="progress-stations">0 / 12</strong></div>
+          <div><span>最近一卷</span><strong id="progress-mock">—</strong></div>
+          <button type="button" data-action="start-retry" class="progress-retry"><span>待重做错题 ↗</span><strong id="progress-wrong">0</strong></button>
+        </div>
+        <div class="progress-footer">
+          <span id="save-status">进度保存在当前浏览器</span>
+          <button type="button" class="text-button" data-action="open-progress">进度与备份</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="workspace-nav" aria-label="复习模块">
+      <a href="#guide" data-module="guide" aria-current="page"><strong>分区速查</strong><span>知识卡与易混对比</span></a>
+      <a href="#stations" data-module="stations"><strong>标本识别</strong><span>逐站回忆 · 图谱定位</span></a>
+      <a href="#exam" data-module="exam"><strong>练习与模考</strong><span>章节专项 · 错题重做</span></a>
+    </nav>
+
+    <main id="workspace" tabindex="-1">
+      <section id="module-guide" class="module" aria-label="分区速查">
+        <div class="panel filter-panel">
+          <div class="search-row">
+            <label class="field field-search" for="guide-search">搜索解剖结构
+              <input type="search" id="guide-search" placeholder="如 股鞘、Calot、radial nerve" maxlength="100" autocomplete="off">
+            </label>
+            <label class="field" for="guide-layer">解剖层次
+              <select id="guide-layer">
+                <option value="all">全部层次</option>
+                <option value="l1">体表定位与层次</option>
+                <option value="l2">边界与内容物</option>
+                <option value="l3">毗邻与交通</option>
+                <option value="l4">血管神经走行</option>
+              </select>
+            </label>
+          </div>
+          <div class="filter-footer">
+            <div id="guide-regions" class="pills" role="group" aria-label="知识卡分区"></div>
+            <div class="pills" role="group" aria-label="知识卡筛选">
+              <button type="button" class="pill" data-action="guide-unmastered" id="guide-unmastered" aria-pressed="false">只看未掌握</button>
+              <button type="button" class="pill" data-action="guide-comparison" id="guide-comparison" aria-pressed="false">只看易混对比</button>
+            </div>
+          </div>
+        </div>
+        <div class="guide-layout" id="guide-layout">
+          <div class="stack guide-cards">
+            <h2 class="list-heading" id="guide-count" aria-live="polite"></h2>
+            <div class="stack" id="guide-results"></div>
+          </div>
+          <aside class="guide-aside">
+            <details class="panel schematic-panel" id="schematic-panel" open>
+              <summary>分区示意图</summary>
+              <div class="schematic-body">
+                <label class="field" for="schematic-select">解剖区域<select id="schematic-select"></select></label>
+                <h2 id="schematic-title"></h2>
+                <div class="svg-frame" id="schematic-svg"></div>
+                <div class="pills" id="schematic-hotspots" aria-label="图中结构"></div>
+                <div class="callout" id="schematic-detail" aria-live="polite"></div>
+              </div>
+            </details>
+          </aside>
+        </div>
+        <div class="stack" id="comparison-section">
+          <h2 class="list-heading" id="comparison-count"></h2>
+          <div class="stack" id="comparison-results"></div>
+        </div>
+      </section>
+
+      <section id="module-stations" class="module" aria-label="标本识别" hidden>
+        <div class="panel station-filters">
+          <h2>标本识别考站</h2>
+          <p class="muted">先用观察方向和定位线索回忆结构。揭晓后可查对应的分卷 PDF 页码。</p>
+          <div class="pills" id="station-regions" role="group" aria-label="考站分区"></div>
+        </div>
+        <div class="activity-layout" id="station-work"></div>
+      </section>
+
+      <section id="module-exam" class="module" aria-label="练习与模考" hidden>
+        <div class="panel filter-panel">
+          <div class="search-row">
+            <label class="field" for="exam-mode">复习模式
+              <select id="exam-mode">
+                <option value="chapter">章节练习</option>
+                <option value="mock">混合模考</option>
+                <option value="wrong">错题重做</option>
+              </select>
+            </label>
+            <label class="field" id="exam-region-field" for="exam-region">分区<select id="exam-region"></select></label>
+            <label class="field" id="exam-type-field" for="exam-type">题型
+              <select id="exam-type">
+                <option value="all">全部题型</option>
+                <option value="A1">A1 · 基础概念</option>
+                <option value="A2">A2 · 病例题</option>
+                <option value="A3">A3 · 病例组题</option>
+                <option value="B1">B1 · 配伍题</option>
+                <option value="Specimen">标本定位</option>
+                <option value="Short">简答自评</option>
+              </select>
+            </label>
+            <label class="field" id="exam-count-field" for="exam-count" hidden>每卷题量<select id="exam-count"></select></label>
+          </div>
+        </div>
+        <div id="exam-feedback" class="stack" aria-live="polite"></div>
+        <div class="activity-layout" id="exam-work"></div>
+      </section>
+    </main>
+
+    <footer>复习范围依据现有课程资料。图谱页码以 PDF 阅读器显示的文件页序为准。</footer>
+  </div>
+
+  <dialog id="progress-dialog" class="progress-dialog" aria-labelledby="progress-title">
+    <form method="dialog" class="dialog-title">
+      <h2 id="progress-title">进度与备份</h2>
+      <button type="submit" class="button button-quiet" aria-label="关闭进度与备份">关闭</button>
+    </form>
+    <p class="muted">换浏览器或迁移到个人站时，可以用 JSON 备份带走进度、简答草稿和错题。</p>
+    <div class="actions">
+      <button type="button" class="button" data-action="export-backup">下载 JSON 备份</button>
+      <button type="button" class="button button-secondary" data-action="import-backup">导入备份</button>
+      <button type="button" class="button button-secondary" data-action="export-report">导出错题报告</button>
+      <input type="file" id="backup-input" accept=".json,application/json" hidden>
+    </div>
+    <p id="backup-feedback" role="status" class="muted"></p>
+    <button type="button" class="button button-danger" data-action="reset-progress">清空复习记录…</button>
+  </dialog>
+
+  <noscript><p class="script-required">请开启 JavaScript 后重新打开这个复习页面。</p></noscript>
+  <script src="./content.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
