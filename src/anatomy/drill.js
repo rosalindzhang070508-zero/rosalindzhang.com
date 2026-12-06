@@ -1,4 +1,3 @@
-const DRILL_FORMAT = 'rosalind-anatomy-bank-v1';
 const DIAGRAMS = {
   neck: {
     view: '颈部横断示意 · 图上为前，中央为气管及食管',
@@ -49,9 +48,7 @@ const DRILL_KINDS = new Map([
 ]);
 const DRILL_ROUNDS = { lab: '实验全卷', theory: '理论全卷' };
 let drillReady = false;
-let importedDrill = [];
 let drillRound;
-let drillLoad = 0;
 
 function diagramQuestions() {
   return Object.entries(DIAGRAMS).flatMap(([region, diagram]) =>
@@ -62,83 +59,19 @@ function diagramQuestions() {
     })));
 }
 
-function cleanDrillQuestion(raw, index) {
-  if (!raw || !REGIONS.includes(raw.region)) return null;
-  const cleanText = (value, size) => typeof value === 'string' ? value.trim().slice(0, size) : '';
-  const stem = cleanText(raw.stem, 4500);
-  const source = cleanText(raw.source, 1000);
-  if (!stem || !source || !['paper','recalled','exercise','image'].includes(raw.kind)) return null;
-  const row = { id:`local-${index}`, kind:raw.kind, region:raw.region, stem, source,
-    sourceGroup:cleanText(raw.sourceGroup, 140) || '其他历年资料',
-    family:cleanText(raw.familyKey, 250),
-    context:cleanText(raw.context, 4500), explanation:cleanText(raw.explanation, 2700) };
-  if (raw.type === 'Short') {
-    const points = Array.isArray(raw.rubricPoints) ? raw.rubricPoints.slice(0, 18).map(value => cleanText(value, 1000)).filter(Boolean) : [];
-    return points.length ? { ...row, type:'Short', rubricPoints:points } : null;
-  }
-  if (!Array.isArray(raw.options) || raw.options.length < 2 || raw.options.length > 8 ||
-      !Number.isInteger(raw.answer) || raw.answer < 0 || raw.answer >= raw.options.length) return null;
-  const options = raw.options.map(value => cleanText(value, 1500));
-  if (options.some(value => !value) || new Set(options).size !== options.length) return null;
-  if (raw.type === 'Specimen') {
-    if (typeof raw.image !== 'string' || raw.image.length > 2_800_000 ||
-        !/^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/]+={0,2}$/iu.test(raw.image)) return null;
-    const marker = raw.marker;
-    return { ...row, type:'Specimen', image:raw.image, options, answer:raw.answer,
-      media:raw.media === 'schematic' ? 'schematic' : 'photo',
-      figureWidth:raw.imageWidth > 0 && raw.imageHeight > 0 ? Math.max(160,Math.min(650,500 * raw.imageWidth / raw.imageHeight)) : 650,
-      marker:Array.isArray(marker) && marker.length === 2 && marker.every(v => Number.isFinite(v) && v >= 0 && v <= 100) ? marker : null };
-  }
-  return { ...row, type:['A1','A2','A3','B1','Choice'].includes(raw.type) ? raw.type : 'Choice', options, answer:raw.answer };
-}
-
-async function loadDrillPack(event) {
-  const file = event.target.files[0];
-  event.target.value = '';
-  if (!file) return;
-  const load = ++drillLoad;
-  const status = byId('drill-status');
-  status.textContent = '正在读取本地复习包…';
-  try {
-    if (file.size > 48_000_000) throw new Error('文件需小于 48 MB。');
-    const pack = JSON.parse(await file.text());
-    if (load !== drillLoad) return;
-    if (pack.format !== DRILL_FORMAT || !Array.isArray(pack.questions) || pack.questions.length > 1200) {
-      throw new Error('请选择配套的局解复习包。');
-    }
-    const questions = pack.questions.map(cleanDrillQuestion).filter(Boolean);
-    if (!questions.length) throw new Error('题库里没有可判分的题。');
-    importedDrill = questions;
-    const count = (test) => importedDrill.filter(test).length;
-    const past = count(q => (q.kind === 'paper' || q.kind === 'recalled') && q.type !== 'Short');
-    const photos = count(q => q.type === 'Specimen');
-    const written = count(q => q.type === 'Short');
-    const invalid = pack.questions.length - questions.length;
-    status.textContent = `已导入 ${questions.length} 题 · 历年单选 ${past} · 图片 ${photos} · 问答 ${written}${invalid ? ` · ${invalid} 题格式无效` : ''}`;
-    byId('drill-mode').value = past ? 'past' : photos ? 'photo' : written === questions.length ? 'short' : 'practice';
-    byId('drill-region').value = 'all';
-    newDrillRound();
-  } catch (error) {
-    if (load !== drillLoad) return;
-    status.textContent = error instanceof SyntaxError ? '复习包格式无法读取，请重新选择 JSON 文件。' : error.message;
-  }
-}
-
 function newDrillRound() {
   const mode = byId('drill-mode').value;
   const whole = Object.hasOwn(DRILL_ROUNDS, mode);
   const region = whole ? 'all' : byId('drill-region').value;
   byId('drill-region').disabled = whole;
   const publicTheory = QUESTIONS.map(q => ({ ...q, kind:'practice' }));
-  const past = importedDrill.filter(q => q.kind === 'paper' || q.kind === 'recalled');
-  const photos = importedDrill.filter(q => q.type === 'Specimen');
-  const diagrams = diagramQuestions();
-  const written = [...importedDrill, ...publicTheory].filter(q => q.type === 'Short');
-  const theory = [...importedDrill, ...publicTheory].filter(q => ['A1','A2','A3','B1','Choice'].includes(q.type));
-  const practice = [...importedDrill.filter(q => q.kind === 'exercise' && q.type !== 'Short' && q.type !== 'Specimen'),
-    ...publicTheory.filter(q => q.type !== 'Short' && q.type !== 'Specimen')];
-  const pool = { past:past.filter(q => q.type !== 'Short'), photo:photos, atlas:diagrams, practice, short:written,
-    lab:[...photos,...diagrams], theory:[...theory,...written] };
+  const past = BUILTIN_ANATOMY_QUESTIONS.filter(q => (q.kind === 'paper' || q.kind === 'recalled') && q.type !== 'Short');
+  const photos = BUILTIN_ANATOMY_QUESTIONS.filter(q => q.type === 'Specimen' && q.media === 'photo');
+  const diagrams = [...BUILTIN_ANATOMY_QUESTIONS.filter(q => q.type === 'Specimen' && q.media === 'schematic'), ...diagramQuestions()];
+  const written = [...BUILTIN_ANATOMY_QUESTIONS, ...publicTheory].filter(q => q.type === 'Short');
+  const theory = [...past, ...publicTheory.filter(q => ['A1','A2','A3','B1'].includes(q.type))];
+  const practice = publicTheory.filter(q => ['A1','A2','A3','B1'].includes(q.type));
+  const pool = { past, photo:photos, atlas:diagrams, practice, short:written, lab:[...photos,...diagrams], theory:[...theory,...written] };
   let list = pool[mode].filter(q => region === 'all' || q.region === region);
   const paper = byId('drill-paper');
   const selection = paper.value;
@@ -147,19 +80,20 @@ function newDrillRound() {
   paper.innerHTML = `<option value="">全部试卷</option>${groups.map(group => `<option>${escapeHtml(group)}</option>`).join('')}`;
   paper.value = groups.includes(selection) ? selection : '';
   if (mode === 'past' && paper.value) list = list.filter(q => q.sourceGroup === paper.value);
-  let empty = '这个考区暂时没有符合条件的题。可选择其他考区，或导入本地复习包。';
+  let empty = '这个筛选下没有题目。可切换考区或试卷。';
   if (mode === 'lab') {
-    const specimen = photos.filter(q => q.media === 'photo');
-    if (specimen.length && list.length >= 50) {
-      const required = [shuffle(specimen)[0],shuffle([...diagrams,...photos.filter(q=>q.media === 'schematic')])[0]];
-      list = shuffle([...required,...shuffle(list.filter(q=>!required.includes(q))).slice(0,48)]);
+    if (photos.length && diagrams.length && list.length >= 50) {
+      const minimumPhotos = Math.max(1, 50 - diagrams.length);
+      const maximumPhotos = Math.min(49, photos.length);
+      const count = minimumPhotos + Math.floor(Math.random() * (maximumPhotos - minimumPhotos + 1));
+      list = shuffle([...shuffle(photos).slice(0,count),...shuffle(diagrams).slice(0,50-count)]);
     } else {
-      empty = `当前共有 ${list.length} 道图题（${specimen.length} 道实物图）。合计至少 50 道且覆盖两种图片后，可开启实验全卷。`;
+      empty = '实验全卷题量不足，可先分项练习。';
       list = [];
     }
   }
   if (mode === 'theory') {
-    const unique = items => [...new Map(items.map(q => [q.family || q.id,q])).values()];
+    const unique = items => [...new Map(items.map(q => [q.familyKey || q.id,q])).values()];
     const choices = unique(theory);
     const short = unique(written);
     if (choices.length >= 80 && short.length >= 4) {
@@ -171,7 +105,7 @@ function newDrillRound() {
       list = [];
     }
   }
-  // Preserve the original option order in local exam papers, including A3/B1 groups.
+  // Preserve the choice order from the original papers.
   const questions = list.map(q => {
     if (q.kind !== 'schematic') return q;
     const shuffled = shuffle(q.options);
@@ -185,24 +119,22 @@ function renderDrill() {
   if (drillReady) return;
   drillReady = true;
   byId('drill-region').innerHTML = regionOptions();
-  byId('drill-mode').value = 'atlas';
+  byId('drill-mode').value = 'photo';
   byId('drill-mode').addEventListener('change', newDrillRound);
   byId('drill-region').addEventListener('change', newDrillRound);
   byId('drill-paper').addEventListener('change', newDrillRound);
   byId('drill-restart').addEventListener('click', newDrillRound);
-  byId('drill-import').addEventListener('click', () => byId('drill-file').click());
-  byId('drill-file').addEventListener('change', loadDrillPack);
   byId('drill-card').addEventListener('click', handleDrillClick);
   newDrillRound();
 }
 
-function drawDrillFigure(q, reveal) {
+function drawDrillFigure(q, reveal, lazy = false) {
   if (!q.diagram && !q.image) return '';
   const title = q.diagram ? DIAGRAMS[q.diagram].view : q.media === 'photo' ? '实物标本' : '实验模式图';
   const index = q.marker;
   const graphic = q.diagram
     ? SCHEMATICS[q.diagram].svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/giu,'')
-    : `<img src="${q.image}" alt="用于结构识别的实验图">`;
+    : `<img src="${escapeHtml(q.image)}" width="${q.imageWidth}" height="${q.imageHeight}" ${lazy ? 'loading="lazy"' : ''} alt="${q.media === 'photo' ? '用于结构识别的实物标本照片' : '用于结构识别的实验图'}">`;
   return `<div class="svg-frame">
     <p class="muted">${escapeHtml(title)}</p>
     <figure class="drill-board"${q.image ? ` style="--figure-width:${q.figureWidth}px"` : ''}>
@@ -222,15 +154,14 @@ function drillFeedback(q, result) {
 
 function drillAnswerReview(q, result) {
   const selection = q.type === 'Short' ? `自评 ${result} / 5 分` : `你的答案 · ${escapeHtml(q.options[result])}`;
-  return `<p class="muted">${selection}</p>${drawDrillFigure(q,true)}${drillFeedback(q,result)}<small>${escapeHtml(q.source)}</small>`;
+  return `<p class="muted">${selection}</p>${drawDrillFigure(q,true,true)}${drillFeedback(q,result)}<small>${escapeHtml(q.source)}</small>`;
 }
 
 function drawDrill() {
   const r = drillRound;
   const host = byId('drill-card');
   if (!r.questions.length) {
-    host.innerHTML = `<h2>${r.mode === 'past' ? '导入历年题库后开始' : '当前题库'}</h2><p>${escapeHtml(r.empty)}</p>
-      ${r.mode === 'past' ? '<p class="muted">选择随本次更新提供的「局解个人复习包.json」，按试卷来源练习。</p>' : ''}`;
+    host.innerHTML = `<h2>当前题库</h2><p>${escapeHtml(r.empty)}</p>`;
     return;
   }
   if (r.finished) {

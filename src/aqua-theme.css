@@ -1,0 +1,96 @@
+:root {
+  --site-aqua: #85ced1;
+  --site-bg: #eff9fa;
+  --site-paper: #fafdfe;
+  --site-ink: #122f3a;
+  --site-muted: #496471;
+  --site-line: #b3d7dc;
+  --site-strong: #16475a;
+  --site-accent: #136273;
+  --site-deep: #123c4e;
+  --site-deep-2: #16475a;
+  --site-soft: #dff3f4;
+  --site-note: #e2f3f7;
+  --site-contrast: #fff;
+  --site-submerged: #102d3a;
+  --site-on-deep-muted: #c6e7ec;
+  --site-on-deep-line: #709ca9;
+}
+
+body[data-theme="night"] {
+  --site-bg: #0e232d;
+  --site-paper: #163441;
+  --site-ink: #e8f8fa;
+  --site-muted: #b7d4da;
+  --site-line: #416776;
+  --site-accent: #99dadd;
+  --site-deep: #113144;
+  --site-deep-2: #16475a;
+  --site-soft: #234b59;
+  --site-note: #183846;
+  --site-submerged: #0a1d28;
+}
+
+:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
+header :focus-visible, .hero :focus-visible, .life-band :focus-visible, .closing :focus-visible,
+.tool-case :focus-visible { outline-color: var(--site-aqua); }
+header { background: linear-gradient(180deg, rgb(9 35 49 / .93), rgb(9 35 49 / .78)); }
+.hero { background: var(--site-deep); }
+.hero-bg::after {
+  background:
+    linear-gradient(90deg, rgb(8 33 48 / .92), rgb(8 33 48 / .73) 53%, rgb(8 33 48 / .08) 86%),
+    linear-gradient(0deg, rgb(8 33 48 / .58), transparent 56%);
+}
+.hero-intro { color: #e5f5f8; }
+.hero-actions .p { background: var(--site-aqua); color: var(--site-ink); }
+body[data-theme="night"] .hero-actions .p { color: #122f3a; }
+.hero-card.b { border-color: var(--site-aqua); }
+.tile { background: var(--site-soft); }
+.life-copy p, .closing p { color: var(--site-on-deep-muted); }
+.project .bg::after { background: linear-gradient(0deg, rgb(9 35 49 / .76), rgb(9 35 49 / .07)); }
+.closing { background: var(--site-submerged); }
+.notes .note, .note.pdf-note .pdf-chip { border-color: var(--site-line); }
+.notes .note p, .notes .note .meta,
+body[data-theme="night"] .notes .note p, body[data-theme="night"] .notes .meta,
+footer { color: var(--site-muted); }
+body[data-theme="night"] .notes, body[data-theme="night"] .os { color: var(--site-ink); }
+body[data-theme="night"] .project.light { background: var(--site-soft); }
+body[data-theme="night"] .os, body[data-theme="night"] .check-card { background: var(--site-paper); }
+body[data-theme="night"] .os aside { background: var(--site-deep); }
+body[data-theme="night"] .check-card, body[data-theme="night"] .check-item,
+body[data-theme="night"] .check-input { border-color: var(--site-line); }
+body[data-theme="night"] .check-input { background: var(--site-bg); color: var(--site-ink); }
+
+#anatomy-review .anatomy-entry {
+  background: linear-gradient(122deg, var(--site-soft), var(--site-paper) 71%);
+}
+.anatomy-entry-links a:hover { background: color-mix(in srgb, var(--site-aqua) 28%, var(--site-paper)); }
+.anatomy-entry .anatomy-start, .anatomy-entry-links .anatomy-arrow, .pill-link { color: var(--site-accent); }
+.news-toolbar button[aria-pressed="true"], .news-source[aria-pressed="true"] {
+  background: var(--site-strong);
+  border-color: var(--site-strong);
+}
+.news-folders {
+  background-color: var(--site-paper);
+  background-image: radial-gradient(circle, var(--site-line) 1px, transparent 1.2px);
+}
+.news-folder { --folder-paper: #8dcfd5; --folder-face: #dff3f4; color: #122f3a; }
+.news-folder--lab { --folder-paper: #a4cddd; --folder-face: #e0eff7; }
+.news-folder--signal { --folder-paper: #236577; --folder-face: #16475a; color: #fff; }
+.news-folder--signal .news-folder-face { background: linear-gradient(135deg, #20596e, #123c4e); }
+.news-folder-paper { color: #122f3a; }
+.folder-type { color: color-mix(in srgb, currentColor 80%, transparent); }
+.news-folder:focus-visible { outline-color: var(--site-accent); }
+body[data-theme="night"] .news-folder-back {
+  background: linear-gradient(135deg, var(--folder-paper), #a4cddd 72%);
+}
+
+.tool-tags span, .tool-flow span { border-color: var(--site-on-deep-line); }
+.private-notice { background: var(--site-soft); color: var(--site-ink); }
+.learning-panel summary { color: var(--site-accent); }
+
+@media (max-width: 700px) {
+  .hero-bg::after {
+    background: linear-gradient(155deg, rgb(8 33 48 / .9), rgb(8 33 48 / .72) 55%, rgb(8 33 48 / .32));
+  }
+}

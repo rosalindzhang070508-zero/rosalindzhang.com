@@ -76,7 +76,7 @@ function normalizeState(raw) {
   const score = Number.isInteger(source.lastMockScore) && source.lastMockScore >= 0 && source.lastMockScore <= 100
     ? source.lastMockScore : null;
   return {
-    module: inList(source.module, MODULES, 'guide'),
+    module: inList(source.module, MODULES, 'drill'),
     guide: {
       query: typeof source.guide?.query === 'string' ? source.guide.query.slice(0, 100) : '',
       layer: inList(source.guide?.layer, Object.keys(LAYER_LABELS), 'all'),

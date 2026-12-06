@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff9fa">
   <title>局部解剖学期末复习</title>
   <link rel="stylesheet" href="./anatomy.css">
 </head>
@@ -33,8 +34,8 @@
     </header>
 
     <nav class="workspace-nav" aria-label="复习模块">
-      <a href="#guide" data-module="guide" aria-current="page"><strong>分区速查</strong><span>知识卡与易混对比</span></a>
-      <a href="#drill" data-module="drill"><strong>原题与识图</strong><span>逐题判分 · 图谱标注</span></a>
+      <a href="#guide" data-module="guide"><strong>分区速查</strong><span>知识卡与易混对比</span></a>
+      <a href="#drill" data-module="drill" aria-current="page"><strong>实物识图与原题</strong><span>标本照片 · 逐题判分</span></a>
       <a href="#stations" data-module="stations"><strong>标本识别</strong><span>逐站回忆 · 图谱定位</span></a>
       <a href="#exam" data-module="exam"><strong>练习与模考</strong><span>章节专项 · 错题重做</span></a>
     </nav>
@@ -98,9 +99,9 @@
           </div>
           <div class="drill-controls">
             <label class="field" for="drill-mode">练习内容<select id="drill-mode">
+              <option value="photo">实物解剖照片 · 结构识别</option>
               <option value="past">历年原题 · 逐题判分</option>
               <option value="atlas">图谱标注 · 模式图</option>
-              <option value="photo">实验图片 · 单选识别</option>
               <option value="practice">理论练习 · 逐题判分</option>
               <option value="short">问答题 · 按采分点自评</option>
               <option value="lab">实验全卷 · 50 道图题</option>
@@ -110,11 +111,6 @@
             <button class="button button-secondary" id="drill-restart" type="button">开始新一轮</button>
           </div>
           <label class="field" id="drill-paper-field" for="drill-paper" hidden>试卷来源<select id="drill-paper"></select></label>
-          <div class="drill-import">
-            <button class="button button-quiet" id="drill-import" type="button">导入本地复习包</button>
-            <input id="drill-file" type="file" accept=".json,application/json" hidden>
-            <span id="drill-status" class="muted" role="status">个人题库和实验图片由浏览器在当前页面读取。</span>
-          </div>
         </section>
         <section class="panel card activity-card drill-card" id="drill-card" aria-label="当前练习"></section>
         <aside class="panel drill-external" aria-label="拓展题库">
@@ -184,6 +180,7 @@
 
   <noscript><p class="script-required">请开启 JavaScript 后重新打开这个复习页面。</p></noscript>
   <script src="./content.js" defer></script>
+  <script src="./builtin-questions.js" defer></script>
   <script src="./drill.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
