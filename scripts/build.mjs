@@ -24,8 +24,8 @@ const anatomy=`<section class="section" id="anatomy-review" aria-labelledby="ana
       <a class="pill-link anatomy-start" href="/study/anatomy/">开始复习 ↗</a>
     </div>
     <ul class="anatomy-entry-links" aria-label="复习方式">
-      <li><a href="/study/anatomy/#guide"><strong>分区速查</strong><small>22 张知识卡与易混对比</small><span class="anatomy-arrow" aria-hidden="true">↗</span></a></li>
-      <li><a href="/study/anatomy/#stations"><strong>标本识别</strong><small>12 个考站及图谱页码</small><span class="anatomy-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="/study/anatomy/#guide"><strong>分区速查</strong><small>五个考区的知识卡与易混对比</small><span class="anatomy-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="/study/anatomy/#drill"><strong>原题与图谱标注</strong><small>逐题判分、标本识图及历年题导入</small><span class="anatomy-arrow" aria-hidden="true">↗</span></a></li>
       <li><a href="/study/anatomy/#exam"><strong>练习与模考</strong><small>26 道题，支持错题重做</small><span class="anatomy-arrow" aria-hidden="true">↗</span></a></li>
     </ul>
   </div>

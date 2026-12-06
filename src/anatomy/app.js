@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'rosalind.anatomy.progress.v1';
-const MODULES = ['guide', 'stations', 'exam'];
+const MODULES = ['guide', 'drill', 'stations', 'exam'];
 const REGIONS = Object.keys(REGION_LABELS);
 const REGION_NAMES = Object.fromEntries(REGIONS.map(region => [region, REGION_LABELS[region].split(' ')[0]]));
 const QUESTION_TYPES = ['A1', 'A2', 'A3', 'B1', 'Specimen', 'Short'];
@@ -135,6 +135,7 @@ function renderModule() {
     else link.removeAttribute('aria-current');
   }
   if (state.module === 'guide') renderGuide();
+  if (state.module === 'drill') renderDrill();
   if (state.module === 'stations') renderStations();
   if (state.module === 'exam') renderExam();
   renderProgress();

@@ -58,7 +58,7 @@ small { font-size: .87rem; }
 .progress-footer { display: flex; gap: 6px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 6px 14px; color: #d1e9e1; font-size: .75rem; }
 .progress-footer .text-button { color: #fff; }
 
-.workspace-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0; padding: 7px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
+.workspace-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 18px 0; padding: 7px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--radius); }
 .workspace-nav a { display: grid; align-content: center; min-width: 0; min-height: 54px; padding: 8px 13px; border: 1px solid transparent; border-radius: 10px; text-decoration: none; color: var(--on-surface); }
 .workspace-nav a:hover { background: var(--surface-container-low); }
 .workspace-nav a[aria-current="page"] { color: var(--on-primary-container); background: var(--primary-container); border-color: #c1ded2; }
@@ -115,6 +115,32 @@ summary { font-weight: 700; }
 .schematic-body .pill { text-align: left; min-height: 35px; }
 .svg-frame { background: var(--surface-container-low); border-radius: 11px; padding: 4px; }
 .svg-frame svg { width: 100%; height: auto; display: block; }
+
+.drill-scope { display: grid; gap: 12px; }
+.drill-format { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.drill-format > div { padding: 9px 12px; background: var(--surface-container-low); border-radius: 9px; }
+.drill-format span { display: block; font-size: .87rem; color: var(--on-surface-variant); }
+.drill-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+.drill-import, .drill-external { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.drill-external a { color: var(--on-primary-container); text-underline-offset: 3px; }
+.drill-card { max-width: 880px; width: 100%; justify-self: center; overflow-wrap: anywhere; }
+.drill-board { position: relative; margin: 0 auto; width: min(100%, var(--figure-width, 650px)); }
+.drill-board > svg, .drill-board > img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.drill-pin { position: absolute; transform: translate(-50%, -50%); width: 29px; height: 29px; display: grid; place-items: center;
+  border: 2px solid #fff; border-radius: 50%; background: #24134a; color: #fff; font-size: .77rem; font-weight: 750;
+  box-shadow: 0 0 0 1px #24134a; cursor: pointer; padding: 0; }
+.drill-pin:focus-visible { outline-offset: 4px; }
+.drill-pin-label { margin: 0; padding: 6px 10px; text-align: center; background: var(--surface-container-low); border-radius: 8px; }
+.drill-progress { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.drill-progress progress { accent-color: var(--primary); width: 100%; height: 8px; }
+.drill-copy { white-space: pre-wrap; }
+.drill-results { display: grid; gap: 6px; padding: 0; list-style: none; }
+.drill-results details { background: var(--surface-container-low); border-radius: 8px; padding: 8px 12px; }
+@media (max-width: 600px) {
+  .drill-format { grid-template-columns: 1fr; }
+  .drill-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drill-controls > :first-child { grid-column: 1 / -1; }
+}
 .callout { padding: 10px 12px; color: var(--on-primary-container); background: var(--surface-container); border-radius: 9px; font-size: .9rem; }
 .terms { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
 .term { border: 1px solid var(--outline-variant); border-radius: 6px; padding: 1px 6px; font-size: .77rem; color: var(--on-surface-variant); }
@@ -185,7 +211,7 @@ footer { color: var(--on-surface-variant); font-size: .79rem; padding: 16px 0 0;
   .page { padding-top: 10px; }
   .hero { grid-template-columns: 1fr; gap: 15px; border-radius: 17px; }
   .hero-copy p { margin-bottom: 12px; }
-  .workspace-nav { gap: 3px; padding: 4px; margin: 12px 0; }
+  .workspace-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 4px; margin: 12px 0; }
   .workspace-nav a { padding: 6px 4px; text-align: center; font-size: .86rem; min-height: 44px; }
   .workspace-nav a span { display: none; }
   .layers { grid-template-columns: minmax(0, 1fr); }

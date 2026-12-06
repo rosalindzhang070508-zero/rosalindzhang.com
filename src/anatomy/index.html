@@ -20,7 +20,7 @@
       </div>
       <div class="hero-progress" aria-label="复习进度">
         <div class="progress-grid">
-          <div><span>已掌握知识卡</span><strong id="progress-guide">0 / 22</strong></div>
+          <div><span>已掌握知识卡</span><strong id="progress-guide">—</strong></div>
           <div><span>答对的考站</span><strong id="progress-stations">0 / 12</strong></div>
           <div><span>最近一卷</span><strong id="progress-mock">—</strong></div>
           <button type="button" data-action="start-retry" class="progress-retry"><span>待重做错题 ↗</span><strong id="progress-wrong">0</strong></button>
@@ -34,6 +34,7 @@
 
     <nav class="workspace-nav" aria-label="复习模块">
       <a href="#guide" data-module="guide" aria-current="page"><strong>分区速查</strong><span>知识卡与易混对比</span></a>
+      <a href="#drill" data-module="drill"><strong>原题与识图</strong><span>逐题判分 · 图谱标注</span></a>
       <a href="#stations" data-module="stations"><strong>标本识别</strong><span>逐站回忆 · 图谱定位</span></a>
       <a href="#exam" data-module="exam"><strong>练习与模考</strong><span>章节专项 · 错题重做</span></a>
     </nav>
@@ -85,6 +86,42 @@
           <h2 class="list-heading" id="comparison-count"></h2>
           <div class="stack" id="comparison-results"></div>
         </div>
+      </section>
+
+      <section id="module-drill" class="module" aria-label="原题与图谱标注" hidden>
+        <section class="panel drill-scope" aria-labelledby="drill-title">
+          <h2 id="drill-title">期末考练习</h2>
+          <p>颈部、胸部、腹部、上肢、下肢。头部、盆部及会阴、脊柱区为自学范围。</p>
+          <div class="drill-format">
+            <div><strong>实验 50 题</strong><span>图片识别单选 · 实物图和模式图，比例不定</span></div>
+            <div><strong>理论 100 分</strong><span>A1、A2、A3、B1 单选各题 1 分，共 80 题 · 4 道问答共 20 分</span></div>
+          </div>
+          <div class="drill-controls">
+            <label class="field" for="drill-mode">练习内容<select id="drill-mode">
+              <option value="past">历年原题 · 逐题判分</option>
+              <option value="atlas">图谱标注 · 模式图</option>
+              <option value="photo">实验图片 · 单选识别</option>
+              <option value="practice">理论练习 · 逐题判分</option>
+              <option value="short">问答题 · 按采分点自评</option>
+              <option value="lab">实验全卷 · 50 道图题</option>
+              <option value="theory">理论全卷 · 80 单选 + 4 问答</option>
+            </select></label>
+            <label class="field" for="drill-region">考区<select id="drill-region"></select></label>
+            <button class="button button-secondary" id="drill-restart" type="button">开始新一轮</button>
+          </div>
+          <label class="field" id="drill-paper-field" for="drill-paper" hidden>试卷来源<select id="drill-paper"></select></label>
+          <div class="drill-import">
+            <button class="button button-quiet" id="drill-import" type="button">导入本地复习包</button>
+            <input id="drill-file" type="file" accept=".json,application/json" hidden>
+            <span id="drill-status" class="muted" role="status">个人题库和实验图片由浏览器在当前页面读取。</span>
+          </div>
+        </section>
+        <section class="panel card activity-card drill-card" id="drill-card" aria-label="当前练习"></section>
+        <aside class="panel drill-external" aria-label="拓展题库">
+          <strong>拓展题库</strong>
+          <a href="https://www.yikaobang.com.cn/" target="_blank" rel="noopener noreferrer">医考帮官方课程与题库入口 ↗</a>
+          <a href="https://apps.apple.com/cn/app/id1642455052" target="_blank" rel="noopener noreferrer">蓝基因医学 · 官方应用页 ↗</a>
+        </aside>
       </section>
 
       <section id="module-stations" class="module" aria-label="标本识别" hidden>
@@ -147,6 +184,7 @@
 
   <noscript><p class="script-required">请开启 JavaScript 后重新打开这个复习页面。</p></noscript>
   <script src="./content.js" defer></script>
+  <script src="./drill.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
