@@ -43,8 +43,7 @@ const DIAGRAMS = {
 
 const DRILL_CHAPTER = { neck: '第二章 颈部', thorax: '第三章 胸部', abdomen: '第四章 腹部', upper: '第七章 上肢', lower: '第八章 下肢' };
 const DRILL_KINDS = new Map([
-  ['paper','历年试卷'],['recalled','历年回忆题'],['exercise','资料原题 · 习题'],
-  ['practice','仿真练习'],['image','实验图片'],['schematic','结构模式图'],
+  ['practice','原创练习'],['image','实物标本'],['schematic','结构模式图'],
 ]);
 const DRILL_ROUNDS = { lab: '实验全卷', theory: '理论全卷' };
 let drillReady = false;
@@ -65,22 +64,13 @@ function newDrillRound() {
   const region = whole ? 'all' : byId('drill-region').value;
   byId('drill-region').disabled = whole;
   const publicTheory = QUESTIONS.map(q => ({ ...q, kind:'practice' }));
-  const past = BUILTIN_ANATOMY_QUESTIONS.filter(q => (q.kind === 'paper' || q.kind === 'recalled') && q.type !== 'Short');
   const photos = BUILTIN_ANATOMY_QUESTIONS.filter(q => q.type === 'Specimen' && q.media === 'photo');
-  const diagrams = [...BUILTIN_ANATOMY_QUESTIONS.filter(q => q.type === 'Specimen' && q.media === 'schematic'), ...diagramQuestions()];
-  const written = [...BUILTIN_ANATOMY_QUESTIONS, ...publicTheory].filter(q => q.type === 'Short');
-  const theory = [...past, ...publicTheory.filter(q => ['A1','A2','A3','B1'].includes(q.type))];
-  const practice = publicTheory.filter(q => ['A1','A2','A3','B1'].includes(q.type));
-  const pool = { past, photo:photos, atlas:diagrams, practice, short:written, lab:[...photos,...diagrams], theory:[...theory,...written] };
+  const diagrams = diagramQuestions();
+  const written = publicTheory.filter(q => q.type === 'Short');
+  const theory = [...BUILTIN_ANATOMY_QUESTIONS, ...publicTheory].filter(q => ['A1','A2','A3','B1'].includes(q.type));
+  const pool = { photo:photos, atlas:diagrams, practice:theory, short:written, lab:[...photos,...diagrams], theory:[...theory,...written] };
   let list = pool[mode].filter(q => region === 'all' || q.region === region);
-  const paper = byId('drill-paper');
-  const selection = paper.value;
-  const groups = [...new Set(pool.past.map(q => q.sourceGroup))];
-  byId('drill-paper-field').hidden = mode !== 'past' || !groups.length;
-  paper.innerHTML = `<option value="">全部试卷</option>${groups.map(group => `<option>${escapeHtml(group)}</option>`).join('')}`;
-  paper.value = groups.includes(selection) ? selection : '';
-  if (mode === 'past' && paper.value) list = list.filter(q => q.sourceGroup === paper.value);
-  let empty = '这个筛选下没有题目。可切换考区或试卷。';
+  let empty = '这个筛选下没有题目。可切换考区或题型。';
   if (mode === 'lab') {
     if (photos.length && diagrams.length && list.length >= 50) {
       const minimumPhotos = Math.max(1, 50 - diagrams.length);
@@ -105,7 +95,6 @@ function newDrillRound() {
       list = [];
     }
   }
-  // Preserve the choice order from the original papers.
   const questions = list.map(q => {
     if (q.kind !== 'schematic') return q;
     const shuffled = shuffle(q.options);
@@ -122,7 +111,6 @@ function renderDrill() {
   byId('drill-mode').value = 'photo';
   byId('drill-mode').addEventListener('change', newDrillRound);
   byId('drill-region').addEventListener('change', newDrillRound);
-  byId('drill-paper').addEventListener('change', newDrillRound);
   byId('drill-restart').addEventListener('click', newDrillRound);
   byId('drill-card').addEventListener('click', handleDrillClick);
   newDrillRound();
@@ -154,7 +142,7 @@ function drillFeedback(q, result) {
 
 function drillAnswerReview(q, result) {
   const selection = q.type === 'Short' ? `自评 ${result} / 5 分` : `你的答案 · ${escapeHtml(q.options[result])}`;
-  return `<p class="muted">${selection}</p>${drawDrillFigure(q,true,true)}${drillFeedback(q,result)}<small>${escapeHtml(q.source)}</small>`;
+  return `<p class="muted">${selection}</p>${drawDrillFigure(q,true,true)}${drillFeedback(q,result)}${figureCredit(q)}`;
 }
 
 function drawDrill() {
@@ -190,7 +178,7 @@ function drawDrill() {
   ${drawDrillFigure(q,reveal)}
   ${q.type === 'Short' ? drawDrillShort(q,r,locked) : choicesMarkup(q.options,r.answers[r.index],q.answer,'drill-option',reveal,locked)}
   ${reveal && q.type !== 'Short' ? drillFeedback(q,r.answers[r.index]) : ''}
-  ${!r.whole || reveal || r.submitted ? `<p class="muted">${escapeHtml(q.source)}</p>` : ''}
+  ${!r.whole || reveal || r.submitted ? figureCredit(q) : ''}
   ${locked ? `<div><button class="button" type="button" data-drill="next">${r.index + 1 === r.questions.length ? endButton : '下一题'}</button></div>` : ''}`;
 }
 

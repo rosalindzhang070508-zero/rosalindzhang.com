@@ -8,20 +8,6 @@ const ENGLISH_TERMS = { a: 'artery', aa: 'arteries', n: 'nerve', nn: 'nerves', v
 const QUESTION_BY_ID = new Map(QUESTIONS.map(question => [question.id, question]));
 const CARD_IDS = new Set(GUIDE_CARDS.map(card => card.id));
 const STATION_IDS = new Set(STATIONS.map(station => station.id));
-const STATION_ATLAS = {
-  'st-01': [['奈特图谱_01.pdf', 101, '图71 · 甲状腺和咽，后面观'], ['解剖实物图_01.pdf', 260, '图9-5 · 甲状腺和甲状旁腺，后面']],
-  'st-02': [['奈特图谱_01.pdf', 100, '图70 · 甲状腺，前面观'], ['解剖实物图_01.pdf', 181, '图6-69 · 头颈部的静脉']],
-  'st-03': [['奈特图谱_02.pdf', 32, '图227 · 纵隔，左侧面观']],
-  'st-04': [['奈特图谱_02.pdf', 31, '图226 · 纵隔，右侧面观'], ['解剖实物图_01.pdf', 183, '图6-75 · 奇静脉系统']],
-  'st-05': [['奈特图谱_02.pdf', 97, '图292 · 肝、胰、十二指肠和脾的动脉']],
-  'st-06': [['奈特图谱_02.pdf', 90, '图285 · 胆囊和肝外胆道'], ['解剖实物图_01.pdf', 114, '图2-32、2-33 · 肝与肝外胆道，核对胆道位置']],
-  'st-07': [['奈特图谱_02.pdf', 104, '图299 · 胃、十二指肠、胰和脾的静脉'], ['解剖实物图_01.pdf', 187, '图6-85 · 肝门静脉组成']],
-  'st-08': [['奈特图谱_03.pdf', 31, '图411 · 胸肌筋膜、锁胸筋膜和腋筋膜'], ['解剖实物图_01.pdf', 183, '图6-74 · 上肢浅静脉']],
-  'st-09': [['奈特图谱_03.pdf', 80, '图460 · 臂部桡神经和肩部背侧面的神经'], ['解剖实物图_01.pdf', 237, '图8-52 · 副、肩胛上、腋和桡神经']],
-  'st-10': [['奈特图谱_03.pdf', 81, '图461 · 前臂的桡神经']],
-  'st-11': [['奈特图谱_03.pdf', 105, '图485 · 髋和臀部的神经'], ['解剖实物图_01.pdf', 241, '图8-59 · 臀部神经']],
-  'st-12': [['奈特图谱_03.pdf', 143, '图523 · 胫神经及内踝后方走行'], ['解剖实物图_01.pdf', 243, '图8-61 · 胫神经及其分支']],
-};
 
 const byId = id => document.getElementById(id);
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -274,11 +260,6 @@ function currentStations() {
   return STATIONS.filter(station => state.stationRegion === 'all' || station.region === state.stationRegion);
 }
 
-function atlasReferences(station) {
-  return `<div class="source"><strong>图谱定位 · 分卷 PDF 页码</strong><ul>${STATION_ATLAS[station.id].map(([file, page, figure]) =>
-    `<li>${file} · 第 ${page} 页<br><small>${figure}</small></li>`).join('')}</ul></div>`;
-}
-
 function choicesMarkup(options, picked, correct, action, reviewed, locked = reviewed) {
   return `<div class="options" role="group" aria-label="备选答案">${options.map((choice, index) => {
     const selected = picked === index;
@@ -308,6 +289,11 @@ function indexPanel(items, currentId, action, title, summary, statusFor) {
     }).join('')}</div></aside>`;
 }
 
+function figureCredit(figure) {
+  const links = figure.sourceUrl ? ` <a href="${escapeHtml(figure.sourceUrl)}" target="_blank" rel="noopener noreferrer">原图出处</a> · <a href="${escapeHtml(figure.licenseUrl)}" target="_blank" rel="noopener noreferrer">许可</a>` : '';
+  return `<small class="muted">${escapeHtml(figure.source)}${links}</small>`;
+}
+
 function stationAnswerFigure(station) {
   const plate = STATION_FIGURES[station.id];
   if (!plate) return '';
@@ -320,7 +306,7 @@ function stationAnswerFigure(station) {
     </div>
     <figcaption><strong>${escapeHtml(`${kind} · ${station.answerBilingual}`)}</strong>
       ${plate.context ? `<span>${escapeHtml(plate.context)}</span>` : ''}
-      <small>${escapeHtml(plate.source)}</small></figcaption>
+      ${figureCredit(plate)}</figcaption>
   </figure>`;
 }
 
@@ -338,7 +324,6 @@ function renderStations() {
       ${stationAnswerFigure(station)}
       <p><strong>辨认依据</strong> ${escapeHtml(station.basis)}</p>
       <p><strong>易混点</strong> ${escapeHtml(station.traps)}</p>
-      ${atlasReferences(station)}
       ${sources(station.source)}
     </div>` : '';
   byId('station-regions').innerHTML = regionPills('station-region', state.stationRegion);

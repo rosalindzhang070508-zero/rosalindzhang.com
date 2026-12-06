@@ -35,7 +35,7 @@
 
     <nav class="workspace-nav" aria-label="复习模块">
       <a href="#guide" data-module="guide"><strong>分区速查</strong><span>知识卡与易混对比</span></a>
-      <a href="#drill" data-module="drill" aria-current="page"><strong>实物识图与原题</strong><span>标本照片 · 逐题判分</span></a>
+      <a href="#drill" data-module="drill" aria-current="page"><strong>实物识图与刷题</strong><span>标本照片 · 逐题判分</span></a>
       <a href="#stations" data-module="stations"><strong>标本识别</strong><span>逐站回忆 · 图谱定位</span></a>
       <a href="#exam" data-module="exam"><strong>练习与模考</strong><span>章节专项 · 错题重做</span></a>
     </nav>
@@ -89,7 +89,7 @@
         </div>
       </section>
 
-      <section id="module-drill" class="module" aria-label="原题与图谱标注" hidden>
+      <section id="module-drill" class="module" aria-label="练习题与图谱标注" hidden>
         <section class="panel drill-scope" aria-labelledby="drill-title">
           <h2 id="drill-title">期末考练习</h2>
           <p>颈部、胸部、腹部、上肢、下肢。头部、盆部及会阴、脊柱区为自学范围。</p>
@@ -100,9 +100,8 @@
           <div class="drill-controls">
             <label class="field" for="drill-mode">练习内容<select id="drill-mode">
               <option value="photo">实物解剖照片 · 结构识别</option>
-              <option value="past">历年原题 · 逐题判分</option>
               <option value="atlas">图谱标注 · 模式图</option>
-              <option value="practice">理论练习 · 逐题判分</option>
+              <option value="practice">原创理论练习 · 逐题判分</option>
               <option value="short">问答题 · 按采分点自评</option>
               <option value="lab">实验全卷 · 50 道图题</option>
               <option value="theory">理论全卷 · 80 单选 + 4 问答</option>
@@ -110,7 +109,6 @@
             <label class="field" for="drill-region">考区<select id="drill-region"></select></label>
             <button class="button button-secondary" id="drill-restart" type="button">开始新一轮</button>
           </div>
-          <label class="field" id="drill-paper-field" for="drill-paper" hidden>试卷来源<select id="drill-paper"></select></label>
         </section>
         <section class="panel card activity-card drill-card" id="drill-card" aria-label="当前练习"></section>
         <aside class="panel drill-external" aria-label="拓展题库">
@@ -159,7 +157,7 @@
       </section>
     </main>
 
-    <footer>复习范围依据现有课程资料。图谱页码以 PDF 阅读器显示的文件页序为准。</footer>
+    <footer>复习范围依据现有课程资料。<a href="/credits.html">标本图来源与许可</a></footer>
   </div>
 
   <dialog id="progress-dialog" class="progress-dialog" aria-labelledby="progress-title">
