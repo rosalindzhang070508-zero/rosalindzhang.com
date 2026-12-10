@@ -1,0 +1,83 @@
+[data-section-guide-target] { scroll-margin-top: 85px; }
+
+.section-guide {
+  position: fixed;
+  z-index: 45;
+  top: 50%;
+  right: max(10px, env(safe-area-inset-right));
+  width: 30px;
+  transform: translateY(-50%);
+  display: grid;
+  pointer-events: none;
+  --guide-stroke: #7b8f98;
+  --guide-active: #144f61;
+}
+
+.section-guide[data-dark-surface], body[data-theme="night"] .section-guide {
+  --guide-stroke: #b7cfd5;
+  --guide-active: #e3fdff;
+}
+
+.section-guide a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: min(24px, 6.4vh);
+  padding-right: 4px;
+  border-radius: 4px;
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.section-guide a::after {
+  content: "";
+  width: 9px;
+  height: 2px;
+  border-radius: 3px;
+  background: var(--guide-stroke);
+  box-shadow: 0 0 0 1px rgb(252 255 255 / .15), 0 1px 5px rgb(10 33 46 / .18);
+  transition: width 150ms ease, background 150ms ease;
+}
+
+.section-guide a[aria-current]::after {
+  width: 20px;
+  height: 3px;
+  background: var(--guide-active);
+}
+
+.section-guide a:is(:hover, :focus-visible):not([aria-current])::after {
+  width: 15px;
+  background: var(--guide-active);
+}
+
+.section-guide a:focus-visible { outline: 2px solid var(--guide-active); outline-offset: 2px; }
+
+.section-guide a > span {
+  position: absolute;
+  inset: 50% calc(100% + 6px) auto auto;
+  transform: translateY(-50%);
+  visibility: hidden;
+  padding: 5px 9px;
+  border: 1px solid #b7d8df;
+  border-radius: 5px;
+  background: #f8fdfd;
+  color: #143542;
+  font: 650 11px/1.5 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.section-guide a:is(:hover, :focus-visible) > span { visibility: visible; }
+
+@media (max-width: 770px) {
+  .section-guide { right: max(1px, env(safe-area-inset-right)); width: 20px; }
+  .section-guide a { padding-right: 2px; }
+  .section-guide a::after { width: 6px; }
+  .section-guide a[aria-current]::after { width: 13px; }
+  .section-guide a:is(:hover, :focus-visible):not([aria-current])::after { width: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-guide a::after { transition: none; }
+}
