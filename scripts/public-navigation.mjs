@@ -89,6 +89,7 @@ const arrow = '<span class="archive-arrow" aria-hidden="true">↗</span>';
 const moduleAttribute = (page, target) => page === pages.anatomy ? ` data-module="${target}"` : '';
 
 function header(page) {
+  const themes = [['day', '日间'], ['system', '跟随系统'], ['night', '夜间']];
   const active = page === pages.anatomy ? pages.notes : page;
   return `<header class="archive-bar" data-site-locale>
     <a class="archive-brand" href="${href(page, 'index.html#top')}"${page === pages.home ? ' aria-current="page"' : ''}>
@@ -103,6 +104,19 @@ function header(page) {
       <a href="${href(page, 'index.html#daily-news')}">新闻</a>
     </nav>
     <div class="archive-bar-actions">
+      <div class="archive-preferences">
+        <div class="archive-theme" aria-label="网站配色" role="group">
+          ${themes.map(([value, name]) =>
+            `<button data-archive-theme="${value}" type="button" aria-pressed="${value === 'day'}">${name}</button>`).join('')}
+        </div>
+        <label class="archive-language">
+          <span lang="en-US">Language</span>
+          <select id="archive-language" aria-label="Language">
+            <option value="en-US" lang="en-US" selected>English(United States)</option>
+            <option value="zh-CN" lang="zh-CN" data-preserve-language>中文（简体）</option>
+          </select>
+        </label>
+      </div>
       <button class="archive-open" type="button" aria-haspopup="dialog" aria-controls="archive-directory">
         <span class="archive-open-icon" aria-hidden="true"></span>站内导览<kbd aria-hidden="true">⌘ K</kbd>
       </button>
@@ -139,7 +153,6 @@ function linkRow(page, to, name, summary = '', attributes = '') {
 }
 
 function directory(page) {
-  const themes = [['day', '日间'], ['system', '跟随系统'], ['night', '夜间']];
   const pathName = page === pages.home ? '首页章节' : '本页章节';
   return `<dialog class="archive-directory" id="archive-directory" aria-labelledby="archive-directory-title" data-site-locale>
     <div class="archive-directory-heading">
@@ -166,19 +179,6 @@ function directory(page) {
       <p class="archive-directory-empty" role="status" hidden>没有找到对应的页面或章节。</p>
     </div>
     <div class="archive-directory-foot">
-      <div class="archive-preferences">
-        <div class="archive-theme" aria-label="网站配色" role="group">
-          ${themes.map(([value, name]) =>
-            `<button data-archive-theme="${value}" type="button" aria-pressed="${value === 'day'}">${name}</button>`).join('')}
-        </div>
-        <label class="archive-language">
-          <span lang="en-US">Language</span>
-          <select id="archive-language" aria-label="Language">
-            <option value="en-US" lang="en-US" selected>English(United States)</option>
-            <option value="zh-CN" lang="zh-CN" data-preserve-language>中文（简体）</option>
-          </select>
-        </label>
-      </div>
       <a href="${workspace}" target="_blank" rel="noopener noreferrer">个人工作台 ↗</a>
     </div>
   </dialog>`;

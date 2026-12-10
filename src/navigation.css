@@ -80,8 +80,8 @@ body[data-theme="night"] {
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) max-content minmax(max-content, 1fr);
   align-items: center;
-  gap: clamp(14px, 2.6vw, 42px);
-  padding: 0 clamp(20px, 3.2vw, 54px);
+  gap: clamp(12px, 1.65vw, 28px);
+  padding: 0 clamp(14px, 2vw, 36px);
   background: rgb(10 34 47 / .95);
   border-bottom: 1px solid rgb(185 228 235 / .23);
   color: #f5fcfd;
@@ -328,26 +328,26 @@ body[data-theme="night"] {
 }
 .archive-arrow { flex: 0 0 auto; color: var(--archive-accent); }
 .archive-directory-empty { margin: 5px 0; font-size: 14px; color: var(--archive-muted); }
-.archive-directory-foot { border-top: 1px solid var(--archive-line); flex-wrap: wrap; }
+.archive-directory-foot { justify-content: flex-end; border-top: 1px solid var(--archive-line); }
 .archive-directory-foot a { color: var(--archive-accent); font-size: 12px; text-decoration: none; }
 .archive-directory-foot a:hover { text-decoration: underline; }
-.archive-preferences { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.archive-theme { display: flex; flex-wrap: wrap; gap: 3px; }
+.archive-preferences { display: flex; align-items: center; gap: 11px; }
+.archive-theme { display: flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid rgb(186 228 236 / .4); border-radius: 8px; }
 .archive-theme button {
   border: 0;
   border-radius: 6px;
   padding: 6px 9px;
   background: transparent;
-  color: var(--archive-muted);
+  color: #d3e9ee;
   font: 12px var(--archive-sans);
   cursor: pointer;
 }
-.archive-theme button:hover, .archive-theme button[aria-pressed="true"] { background: var(--archive-soft); color: var(--archive-ink); }
+.archive-theme button:hover, .archive-theme button[aria-pressed="true"] { background: rgb(167 228 234 / .22); color: #fff; }
 .archive-language {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: var(--archive-muted);
+  gap: 6px;
+  color: #d3e9ee;
   font-size: 12px;
   white-space: nowrap;
 }
@@ -355,11 +355,12 @@ body[data-theme="night"] {
   max-width: 100%;
   min-height: 31px;
   padding: 3px 5px;
-  border: 1px solid var(--archive-line);
+  border: 1px solid rgb(186 228 236 / .4);
   border-radius: 6px;
-  background: var(--archive-panel);
-  color: var(--archive-ink);
+  background: #193744;
+  color: #f5fcfd;
   font: inherit;
+  color-scheme: dark;
   cursor: pointer;
 }
 
@@ -442,15 +443,34 @@ html[lang="zh-CN"] .route-hero h1 {
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
 
-@media (max-width: 1080px) {
-  .archive-workspace { display: none; }
+@media (max-width: 1250px) {
+  .archive-workspace, .archive-open kbd { display: none; }
+}
+
+@media (max-width: 1110px) {
+  .archive-bar { grid-template-columns: minmax(0, 1fr) max-content; }
+  .archive-main-nav { display: none; }
+  .archive-bar-actions { grid-column: 2; }
 }
 
 @media (max-width: 770px) {
-  :root { --archive-header: 55px; }
-  .archive-bar { grid-template-columns: 1fr auto; padding-inline: 20px; }
-  .archive-main-nav, .archive-open kbd { display: none; }
-  .archive-bar-actions { grid-column: 2; }
+  :root { --archive-header: 92px; }
+  .archive-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 47px 44px;
+    column-gap: 10px;
+    row-gap: 0;
+    padding-inline: clamp(12px, 3.6vw, 20px);
+  }
+  .archive-bar-actions { display: contents; }
+  .archive-open { grid-column: 2; grid-row: 1; justify-self: end; }
+  .archive-preferences {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    padding-top: 5px;
+    border-top: 1px solid rgb(185 228 235 / .23);
+  }
   .archive-rail { right: max(2px, env(safe-area-inset-right)); width: 22px; }
   .archive-rail-link { padding-inline-end: 3px; height: min(24px, 6.4vh); }
   .archive-rail-stroke { width: 6px; }
@@ -468,12 +488,9 @@ html[lang="zh-CN"] .route-hero h1 {
   .archive-directory-groups { grid-template-columns: 1fr; gap: 13px; }
   .archive-directory-heading, .archive-directory-foot { padding-inline: 12px; }
   .archive-preferences {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: nowrap;
     column-gap: 5px;
   }
-  .archive-theme { flex: 0 0 auto; flex-wrap: nowrap; gap: 0; }
+  .archive-theme { flex: 0 0 auto; gap: 0; }
   .archive-theme button { padding-inline: 6px; font-size: 11px; }
   .archive-language { min-width: 0; gap: 4px; font-size: 11px; }
   .archive-search { margin-inline: 12px; }
@@ -481,7 +498,8 @@ html[lang="zh-CN"] .route-hero h1 {
 }
 
 @media (max-width: 370px) {
-  .archive-language { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .archive-language { font-size: 10px; }
+  .archive-theme button { padding-inline: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
