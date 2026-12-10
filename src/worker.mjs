@@ -61,7 +61,10 @@ export async function verifyAccess(token,cfg,key){
 }
 function secure(response,privatePage=false){
  const h=new Headers(response.headers);
- h.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+ const allowAnalytics = !privatePage && /^text\/html(?:;|$)/i.test(h.get('Content-Type') || '');
+ const analyticsScript = allowAnalytics ? ' https://static.cloudflareinsights.com/beacon.min.js' : '';
+ const analyticsEndpoint = allowAnalytics ? ' https://cloudflareinsights.com/cdn-cgi/rum https://cloudflareinsights.com/cdn-cgi/rum/' : '';
+ h.set('Content-Security-Policy',`default-src 'self'; script-src 'self'${analyticsScript}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'${analyticsEndpoint}; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`);
  h.set('X-Content-Type-Options','nosniff');
  h.set('X-Frame-Options','DENY');
  h.set('Referrer-Policy','no-referrer');

@@ -6,7 +6,19 @@ const QUESTION_TYPES = ['A1', 'A2', 'A3', 'B1', 'Specimen', 'Short'];
 const QUESTION_LABELS = { Specimen: '标本定位', Short: '简答自评' };
 const ENGLISH_TERMS = { a: 'artery', aa: 'arteries', n: 'nerve', nn: 'nerves', v: 'vein', vv: 'veins', m: 'muscle', mm: 'muscles' };
 const QUESTION_BY_ID = new Map(QUESTIONS.map(question => [question.id, question]));
-const CARD_IDS = new Set(GUIDE_CARDS.map(card => card.id));
+const guideCards = [...GUIDE_CARDS, ...(typeof GUIDE_LESSON_CARDS === 'undefined' ? [] : GUIDE_LESSON_CARDS)];
+const guideLessons = typeof GUIDE_LESSONS === 'undefined' ? [] : GUIDE_LESSONS;
+const guideFigures = typeof GUIDE_LESSON_FIGURES === 'undefined' ? {} : GUIDE_LESSON_FIGURES;
+const lessonById = new Map(guideLessons.map(lesson => [lesson.id, lesson]));
+const lessonTitlesByCard = new Map();
+for (const lesson of guideLessons) {
+  for (const id of lesson.cardIds) {
+    const titles = lessonTitlesByCard.get(id) ?? [];
+    titles.push(lesson.title);
+    lessonTitlesByCard.set(id, titles);
+  }
+}
+const guideCardById = new Map(guideCards.map(card => [card.id, card]));
 const STATION_IDS = new Set(STATIONS.map(station => station.id));
 const STATION_ATLAS = {
   'st-01': [['奈特图谱_01.pdf', 101, '图71 · 甲状腺和咽，后面观'], ['解剖实物图_01.pdf', 260, '图9-5 · 甲状腺和甲状旁腺，后面']],
@@ -54,6 +66,11 @@ function questionResponses(raw = {}, ids = [...QUESTION_BY_ID.keys()]) {
 
 function normalizeState(raw) {
   const source = isRecord(raw) ? raw : {};
+  const guideRegion = regionOrAll(source.guide?.region);
+  const savedLesson = source.guide?.lesson;
+  const guideLesson = guideRegion !== 'all'
+    && (savedLesson === 'all' || lessonById.get(savedLesson)?.regions.includes(guideRegion))
+    ? savedLesson : null;
   const stations = {};
   for (const station of STATIONS) {
     const record = source.stations?.[station.id];
@@ -80,16 +97,17 @@ function normalizeState(raw) {
     guide: {
       query: typeof source.guide?.query === 'string' ? source.guide.query.slice(0, 100) : '',
       layer: inList(source.guide?.layer, Object.keys(LAYER_LABELS), 'all'),
-      region: regionOrAll(source.guide?.region),
+      region: guideRegion,
+      lesson: guideLesson,
       unmastered: source.guide?.unmastered === true,
       comparison: source.guide?.comparison === true,
       schematic: inList(source.guide?.schematic, REGIONS, 'neck'),
     },
-    mastered: knownIds(source.mastered, CARD_IDS),
+    mastered: knownIds(source.mastered, guideCardById),
     stationRegion: regionOrAll(source.stationRegion),
     currentStation: STATION_IDS.has(source.currentStation) ? source.currentStation : null,
     stations,
-    examMode: inList(source.examMode, ['chapter', 'mock', 'wrong'], 'chapter'),
+    examMode: inList(source.examMode, ['chapter', 'wrong'], 'chapter'),
     chapterFilters: { region: regionOrAll(source.chapterFilters?.region), type: inList(source.chapterFilters?.type, QUESTION_TYPES, 'all') },
     mockFilters: {
       region: regionOrAll(source.mockFilters?.region),
@@ -153,7 +171,7 @@ function showModule(module, focus = false) {
 }
 
 function renderProgress() {
-  byId('progress-guide').textContent = `${state.mastered.length} / ${GUIDE_CARDS.length}`;
+  byId('progress-guide').textContent = `${state.mastered.length} / ${guideCards.length}`;
   const stationCorrect = STATIONS.filter(station => state.stations[station.id]?.revealed
     && state.stations[station.id].pick === station.answerIndex).length;
   byId('progress-stations').textContent = `${stationCorrect} / ${STATIONS.length}`;
@@ -161,7 +179,7 @@ function renderProgress() {
   byId('progress-mock').textContent = pending ? '待简答自评' : state.lastMockScore === null ? '—' : `${state.lastMockScore}%`;
   byId('progress-wrong').textContent = String(state.wrong.length);
   const worked = state.mastered.length || Object.keys(state.stations).length || state.chapter.cursor;
-  byId('resume-button').textContent = state.mock && !state.mock.submittedAt ? '继续未交卷的模考' : worked ? '继续复习' : '开始复习';
+  byId('resume-button').textContent = worked ? '继续复习' : '开始复习';
 }
 
 function regionPills(action, selected) {
@@ -191,25 +209,82 @@ function matchesSearch(terms, fields) {
   return terms.every(term => searchable.includes(term));
 }
 
+function renderLessonPills(lessons, selected, comparison) {
+  const container = byId('guide-lessons');
+  if (!container) return;
+  container.hidden = comparison || !lessons.length;
+  if (container.hidden) return;
+  container.innerHTML = `
+    <span class="guide-lesson-caption">课表小分区</span>
+    <div class="pills">
+      ${lessons.map(lesson => `
+        <button type="button" class="pill" data-action="guide-lesson" data-value="${escapeHtml(lesson.id)}"
+          aria-controls="guide-results" aria-pressed="${selected === lesson.id}">${escapeHtml(lesson.title)}</button>`).join('')}
+      <button type="button" class="pill" data-action="guide-lesson" data-value="all" aria-controls="guide-results" aria-pressed="${selected === 'all'}">本区全部</button>
+    </div>`;
+}
+
+function lessonFigure(figure) {
+  const marks = (figure.marks ?? []).filter(mark => Number.isFinite(mark.x) && mark.x >= 0 && mark.x <= 100
+    && Number.isFinite(mark.y) && mark.y >= 0 && mark.y <= 100);
+  const description = figure.alt ?? figure.title;
+  const hasSourceLink = /^https:\/\//u.test(figure.href ?? '');
+  return `
+    <figure class="guide-figure">
+      ${figure.src ? `
+        <div class="guide-figure-board">
+          <img src="${escapeHtml(figure.src)}" alt="${escapeHtml(description)}" loading="lazy" decoding="async">
+          ${marks.map((mark, index) => `<span class="guide-figure-mark" aria-hidden="true"
+            style="left: ${mark.x}%; top: ${mark.y}%">${index + 1}</span>`).join('')}
+        </div>` : ''}
+      <figcaption class="guide-figure-caption">
+        <strong>${escapeHtml(figure.kind)} ｜ ${escapeHtml(figure.title)}</strong>
+        ${figure.context ? `<p>${escapeHtml(figure.context)}</p>` : ''}
+        ${marks.length ? `<ol class="guide-figure-labels">${marks.map(mark => `<li>${escapeHtml(mark.label)}</li>`).join('')}</ol>` : ''}
+        ${figure.reference ? `<small>${escapeHtml(figure.reference)}</small>` : ''}
+        ${hasSourceLink ? `<a href="${escapeHtml(figure.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(figure.credit || '查看图像出处')} ↗</a>`
+          : figure.credit ? `<small>${escapeHtml(figure.credit)}</small>` : ''}
+      </figcaption>
+    </figure>`;
+}
+
 function renderGuide() {
   const filters = state.guide;
   const terms = normalizeSearch(filters.query).trim().split(/\s+/u).filter(Boolean);
   const included = item => filters.region === 'all' || item.region === filters.region;
+  const lessons = guideLessons.filter(lesson => lesson.regions.includes(filters.region));
+  const lesson = lessonById.get(filters.lesson);
   byId('guide-search').value = filters.query;
   byId('guide-layer').value = filters.layer;
   byId('guide-regions').innerHTML = regionPills('guide-region', filters.region);
   byId('guide-unmastered').setAttribute('aria-pressed', String(filters.unmastered));
   byId('guide-comparison').setAttribute('aria-pressed', String(filters.comparison));
   byId('guide-layout').hidden = filters.comparison;
+  byId('guide-layout').classList.toggle('has-lesson', Boolean(lesson));
+  renderLessonPills(lessons, filters.lesson, filters.comparison);
 
   if (!filters.comparison) {
     const layers = Object.keys(LAYER_LABELS).filter(layer => filters.layer === 'all' || layer === filters.layer);
-    const cards = GUIDE_CARDS.filter(card => included(card)
+    const awaitingLesson = lessons.length && !filters.lesson && !terms.length && filters.layer === 'all' && !filters.unmastered;
+    const candidates = lesson ? lesson.cardIds.map(id => guideCardById.get(id)).filter(Boolean) : guideCards;
+    const cards = candidates.filter(card => included(card)
       && (!filters.unmastered || !state.mastered.includes(card.id))
-      && matchesSearch(terms, [card.title, card.en, ...card.terms, ...layers.map(layer => card[layer])]));
-    byId('guide-count').textContent = `知识卡 · ${cards.length} 张`;
-    byId('guide-results').innerHTML = cards.length ? cards.map(card => guideCard(card, layers)).join('') :
-      `<div class="panel empty"><strong>没有符合条件的知识卡</strong><button type="button" class="button button-secondary" data-action="clear-guide">清除筛选</button></div>`;
+      && matchesSearch(terms, [card.title, card.en, ...card.terms, ...layers.map(layer => card[layer]), ...(lessonTitlesByCard.get(card.id) ?? [])]));
+    const figures = (guideFigures[lesson?.id] ?? []).filter(figure => !figure.regions || figure.regions.includes(filters.region));
+    const lessonFigures = figures.filter(figure => !figure.cardIds?.length);
+    const lessonIntro = lesson && (lesson.note || lesson.video || lessonFigures.length) ? `
+      <section class="panel guide-lesson-intro">
+        ${lesson.note ? `<p class="muted">${escapeHtml(lesson.note)}</p>` : ''}
+        ${lesson.video ? `<p class="muted">课程视频文件 · ${escapeHtml(lesson.video)}</p>` : ''}
+        ${lessonFigures.length ? `<details class="guide-figures"><summary>图谱与实物标注 · ${lessonFigures.length} 项</summary>${lessonFigures.map(lessonFigure).join('')}</details>` : ''}
+      </section>` : '';
+    byId('guide-count').textContent = awaitingLesson ? `${REGION_NAMES[filters.region]} · 课表速查`
+      : `${lesson?.title ?? '知识卡'} · ${cards.length} 张`;
+    const cardContent = cards.length
+      ? cards.map(card => guideCard(card, layers, figures.filter(figure => figure.cardIds?.includes(card.id)))).join('')
+      : `<div class="panel empty"><strong>没有符合条件的知识卡</strong><button type="button" class="button button-secondary" data-action="clear-guide">清除筛选</button></div>`;
+    byId('guide-results').innerHTML = awaitingLesson ? '<p class="panel muted">选择上方的小分区，查看对应的知识卡和配图。</p>'
+      : lessonIntro + cardContent;
     if (byId('schematic-select').value !== filters.schematic || !byId('schematic-svg').firstElementChild) renderSchematic();
   }
 
@@ -230,7 +305,7 @@ function renderGuide() {
     </article>`).join('') : `<p class="panel muted">当前筛选下没有匹配的易混对比。</p>`;
 }
 
-function guideCard(card, layers) {
+function guideCard(card, layers, figures = []) {
   const mastered = state.mastered.includes(card.id);
   return `
     <article class="panel card ${mastered ? 'is-mastered' : ''}">
@@ -246,6 +321,7 @@ function guideCard(card, layers) {
       </div>
       <div class="terms">${card.terms.map(term => `<span class="term">${escapeHtml(term)}</span>`).join('')}</div>
       <div class="layers">${layers.map(layer => `<div class="layer"><strong>${LAYER_LABELS[layer].slice(1, -1)}</strong><p>${escapeHtml(card[layer])}</p></div>`).join('')}</div>
+      ${figures.length ? `<details class="guide-figures"><summary>配图与标注 · ${figures.length} 张</summary>${figures.map(lessonFigure).join('')}</details>` : ''}
       ${sources(card.source)}
     </article>`;
 }
@@ -721,8 +797,12 @@ function actOnStation(action, value) {
 
 function actOnGuide(action, value) {
   if (action === 'guide-region') {
+    if (state.guide.region !== value) state.guide.lesson = null;
     state.guide.region = value;
     if (value !== 'all') state.guide.schematic = value;
+  } else if (action === 'guide-lesson') {
+    if (value !== 'all' && !lessonById.get(value)?.regions.includes(state.guide.region)) return;
+    state.guide.lesson = value;
   } else if (action === 'guide-unmastered') {
     state.guide.unmastered = !state.guide.unmastered;
     if (state.guide.unmastered) state.guide.comparison = false;
@@ -730,7 +810,7 @@ function actOnGuide(action, value) {
     state.guide.comparison = !state.guide.comparison;
     if (state.guide.comparison) state.guide.unmastered = false;
   } else if (action === 'clear-guide') {
-    Object.assign(state.guide, { query: '', region: 'all', layer: 'all', unmastered: false, comparison: false });
+    Object.assign(state.guide, { query: '', region: 'all', lesson: null, layer: 'all', unmastered: false, comparison: false });
   } else if (action === 'master-card') {
     state.mastered = state.mastered.includes(value) ? state.mastered.filter(id => id !== value) : [...state.mastered, value];
   }
@@ -755,7 +835,7 @@ function download(filename, contents, mediaType) {
 function exportReport() {
   const lines = [
     '局部解剖学期末复习 · 错题与进度',
-    `已掌握 ${state.mastered.length} / ${GUIDE_CARDS.length} 张知识卡`,
+    `已掌握 ${state.mastered.length} / ${guideCards.length} 张知识卡`,
     `最近模考 ${state.lastMockScore === null ? '暂无完整成绩' : `${state.lastMockScore}%`}`,
     '',
     `待重做 ${state.wrong.length} 题`,
@@ -800,10 +880,14 @@ function handleClick(event) {
 
   switch (action) {
     case 'resume':
-      if (state.mock && !state.mock.submittedAt) {
-        state.examMode = 'mock';
-        showModule('exam', true);
-      } else showModule(state.module, true);
+      showModule(state.module, true);
+      break;
+    case 'open-full-exam':
+      if (!['lab', 'theory'].includes(value)) return;
+      showModule('drill', true);
+      byId('drill-mode').value = value;
+      byId('drill-region').value = 'all';
+      newDrillRound();
       break;
     case 'hotspot':
       showHotspot(Number(value));

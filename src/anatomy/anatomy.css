@@ -115,6 +115,25 @@ textarea[readonly] { background: var(--surface-container-low); }
 .label.pending { color: var(--warning); background: var(--warn-tint); }
 
 .guide-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr); align-items: start; gap: 14px; }
+.guide-lessons { display: grid; gap: 7px; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--outline-variant); }
+.guide-lesson-caption { color: var(--on-surface-variant); font-size: .82rem; font-weight: 650; }
+.guide-lessons .pill { max-width: 100%; text-align: left; }
+.guide-lesson-intro { display: grid; gap: 8px; }
+.guide-figures summary { color: var(--on-primary-container); }
+.guide-figure { margin: 12px 0 0; padding: 11px; background: var(--surface-container-low); border-radius: 9px; }
+.guide-figure-board { position: relative; width: min(100%, 520px); margin-inline: auto; }
+.guide-figure-board img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.guide-figure-mark {
+  position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center;
+  min-width: 22px; min-height: 22px; padding: 0 3px; border: 2px solid #fff; border-radius: 50%;
+  color: #fff; background: var(--hero); font-size: .71rem; font-weight: 750; line-height: 1;
+  box-shadow: 0 0 0 1px var(--hero); pointer-events: none;
+}
+.guide-figure-caption { display: grid; gap: 4px; padding-top: 8px; font-size: .88rem; overflow-wrap: anywhere; }
+.guide-figure-caption a { color: var(--primary); text-underline-offset: .15em; }
+.guide-figure-caption small { color: var(--on-surface-variant); }
+.guide-figure-labels { margin-top: 0; }
+.guide-figure-labels li::marker { color: var(--primary); font-weight: 750; }
 .guide-aside { position: sticky; top: 14px; min-width: 0; }
 .schematic-panel { padding: 14px 16px; }
 summary { font-weight: 700; }
@@ -215,6 +234,7 @@ footer { color: var(--on-surface-variant); font-size: .79rem; padding: 16px 0 0;
   .hero { grid-template-columns: 1fr 1fr; gap: 20px; }
   .guide-layout { grid-template-columns: minmax(0, 1fr); }
   .guide-aside { position: static; grid-row: 1; }
+  .guide-layout.has-lesson .guide-aside { grid-row: auto; }
   .activity-layout { grid-template-columns: minmax(0, 1fr); }
   .question-index { position: static; }
   .index-grid { grid-template-columns: repeat(auto-fit, minmax(37px, 1fr)); }

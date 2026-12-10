@@ -64,6 +64,7 @@
               <button type="button" class="pill" data-action="guide-comparison" id="guide-comparison" aria-pressed="false">只看易混对比</button>
             </div>
           </div>
+          <div id="guide-lessons" class="guide-lessons" role="group" aria-label="课表小分区" hidden></div>
         </div>
         <div class="guide-layout" id="guide-layout">
           <div class="stack guide-cards">
@@ -100,7 +101,7 @@
           <div class="drill-controls">
             <label class="field" for="drill-mode">练习内容<select id="drill-mode">
               <option value="photo">实物解剖照片 · 结构识别</option>
-              <option value="past">历年原题 · 逐题判分</option>
+              <option value="past">历年原题与课程原题 · 逐题判分</option>
               <option value="atlas">图谱标注 · 模式图</option>
               <option value="practice">理论练习 · 逐题判分</option>
               <option value="short">问答题 · 按采分点自评</option>
@@ -110,7 +111,7 @@
             <label class="field" for="drill-region">考区<select id="drill-region"></select></label>
             <button class="button button-secondary" id="drill-restart" type="button">开始新一轮</button>
           </div>
-          <label class="field" id="drill-paper-field" for="drill-paper" hidden>试卷来源<select id="drill-paper"></select></label>
+          <label class="field" id="drill-paper-field" for="drill-paper" hidden>题目来源<select id="drill-paper"></select></label>
         </section>
         <section class="panel card activity-card drill-card" id="drill-card" aria-label="当前练习"></section>
         <aside class="panel drill-external" aria-label="拓展题库">
@@ -130,12 +131,18 @@
       </section>
 
       <section id="module-exam" class="module" aria-label="练习与模考" hidden>
+        <div class="panel drill-scope" aria-labelledby="full-exam-title">
+          <h2 id="full-exam-title">期末模考</h2>
+          <div class="actions">
+            <button type="button" class="button button-secondary" data-action="open-full-exam" data-value="lab">实验全卷 · 50 道图题</button>
+            <button type="button" class="button button-secondary" data-action="open-full-exam" data-value="theory">理论全卷 · 80 道单选＋4 道问答</button>
+          </div>
+        </div>
         <div class="panel filter-panel">
           <div class="search-row">
             <label class="field" for="exam-mode">复习模式
               <select id="exam-mode">
                 <option value="chapter">章节练习</option>
-                <option value="mock">混合模考</option>
                 <option value="wrong">错题重做</option>
               </select>
             </label>
@@ -181,7 +188,11 @@
   <noscript><p class="script-required">请开启 JavaScript 后重新打开这个复习页面。</p></noscript>
   <script src="./content.js" defer></script>
   <script src="./builtin-questions.js" defer></script>
+  <script src="./course-questions.js" defer></script>
+  <script src="./exercise-questions.js" defer></script>
+  <script src="./recalled-questions.js" defer></script>
   <script src="./station-figures.js" defer></script>
+  <script src="./course-guide.js" defer></script>
   <script src="./drill.js" defer></script>
   <script src="./app.js" defer></script>
 </body>

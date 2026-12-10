@@ -44,9 +44,10 @@ const DIAGRAMS = {
 const DRILL_CHAPTER = { neck: '第二章 颈部', thorax: '第三章 胸部', abdomen: '第四章 腹部', upper: '第七章 上肢', lower: '第八章 下肢' };
 const DRILL_KINDS = new Map([
   ['paper','历年试卷'],['recalled','历年回忆题'],['exercise','资料原题 · 习题'],
-  ['practice','仿真练习'],['image','实验图片'],['schematic','结构模式图'],
+  ['course','课程原题'],['practice','仿真练习'],['image','实验图片'],['schematic','结构模式图'],
 ]);
 const DRILL_ROUNDS = { lab: '实验全卷', theory: '理论全卷' };
+const DRILL_CHOICE_TYPES = ['A1', 'A2', 'A3', 'B1'];
 let drillReady = false;
 let drillRound;
 
@@ -64,22 +65,26 @@ function newDrillRound() {
   const whole = Object.hasOwn(DRILL_ROUNDS, mode);
   const region = whole ? 'all' : byId('drill-region').value;
   byId('drill-region').disabled = whole;
-  const publicTheory = QUESTIONS.map(q => ({ ...q, kind:'practice' }));
-  const past = BUILTIN_ANATOMY_QUESTIONS.filter(q => (q.kind === 'paper' || q.kind === 'recalled') && q.type !== 'Short');
-  const photos = BUILTIN_ANATOMY_QUESTIONS.filter(q => q.type === 'Specimen' && q.media === 'photo');
-  const diagrams = [...BUILTIN_ANATOMY_QUESTIONS.filter(q => q.type === 'Specimen' && q.media === 'schematic'), ...diagramQuestions()];
-  const written = [...BUILTIN_ANATOMY_QUESTIONS, ...publicTheory].filter(q => q.type === 'Short');
-  const theory = [...past, ...publicTheory.filter(q => ['A1','A2','A3','B1'].includes(q.type))];
-  const practice = publicTheory.filter(q => ['A1','A2','A3','B1'].includes(q.type));
+  const course = typeof COURSE_ANATOMY_QUESTIONS === 'undefined' ? [] : COURSE_ANATOMY_QUESTIONS;
+  const bank = [...course, ...EXERCISE_ANATOMY_QUESTIONS, ...RECALL_ANATOMY_QUESTIONS, ...BUILTIN_ANATOMY_QUESTIONS, ...QUESTIONS.map(q => ({ ...q, kind:'practice' }))]
+    .filter(q => Object.hasOwn(DRILL_CHAPTER, q.region));
+  const past = bank.filter(q => ['paper', 'recalled', 'course'].includes(q.kind) && q.type !== 'Short');
+  const photos = bank.filter(q => q.type === 'Specimen' && q.media === 'photo' && q.image);
+  const diagrams = [...bank.filter(q => q.type === 'Specimen' && q.media === 'schematic' && q.image), ...diagramQuestions()];
+  const written = bank.filter(q => q.type === 'Short' && !/名词解释|^(?:什么是|何谓|试释)/u.test(q.stem));
+  const theory = bank.map(q => q.type === 'Choice' ? { ...q, type:'A1' } : q)
+    .filter(q => DRILL_CHOICE_TYPES.includes(q.type));
+  const practice = theory.filter(q => ['course', 'exercise', 'practice'].includes(q.kind));
   const pool = { past, photo:photos, atlas:diagrams, practice, short:written, lab:[...photos,...diagrams], theory:[...theory,...written] };
   let list = pool[mode].filter(q => region === 'all' || q.region === region);
   const paper = byId('drill-paper');
-  const selection = paper.value;
-  const groups = [...new Set(pool.past.map(q => q.sourceGroup))];
-  byId('drill-paper-field').hidden = mode !== 'past' || !groups.length;
-  paper.innerHTML = `<option value="">全部试卷</option>${groups.map(group => `<option>${escapeHtml(group)}</option>`).join('')}`;
+  const selection = paper.dataset.mode === mode ? paper.value : '';
+  const groups = whole ? [] : [...new Set(list.map(q => q.sourceGroup).filter(Boolean))];
+  byId('drill-paper-field').hidden = !groups.length;
+  paper.innerHTML = `<option value="">全部来源</option>${groups.map(group => `<option>${escapeHtml(group)}</option>`).join('')}`;
+  paper.dataset.mode = mode;
   paper.value = groups.includes(selection) ? selection : '';
-  if (mode === 'past' && paper.value) list = list.filter(q => q.sourceGroup === paper.value);
+  if (paper.value) list = list.filter(q => q.sourceGroup === paper.value);
   let empty = '这个筛选下没有题目。可切换考区或试卷。';
   if (mode === 'lab') {
     if (photos.length && diagrams.length && list.length >= 50) {
@@ -93,26 +98,61 @@ function newDrillRound() {
     }
   }
   if (mode === 'theory') {
-    const unique = items => [...new Map(items.map(q => [q.familyKey || q.id,q])).values()];
-    const choices = unique(theory);
-    const short = unique(written);
+    const choices = uniqueDrillQuestions(theory);
+    const short = uniqueDrillQuestions(written);
     if (choices.length >= 80 && short.length >= 4) {
-      const required = ['A1','A2','A3','B1'].map(type => shuffle(choices.filter(q => q.type === type))[0]).filter(Boolean);
-      const remaining = shuffle(choices.filter(q => !required.includes(q))).slice(0,80-required.length);
-      list = [...shuffle([...required,...remaining]),...shuffle(short).slice(0,4)];
+      list = [...drawTheoryChoices(choices), ...shuffle(short).slice(0,4)];
     } else {
       empty = `去重后有 ${choices.length} 道理论单选和 ${short.length} 道问答。可先逐题练习，题量达到 80＋4 后可开启理论全卷。`;
       list = [];
     }
   }
-  // Preserve the choice order from the original papers.
+  // Keep the choice order for source questions with a supplied option bank.
   const questions = list.map(q => {
-    if (q.kind !== 'schematic') return q;
+    if (q.kind !== 'schematic' && !q.shuffleChoices) return q;
     const shuffled = shuffle(q.options);
     return { ...q, options:shuffled, answer:shuffled.indexOf(q.options[q.answer]) };
   });
   drillRound = { questions, mode, whole, empty, index:0, answers:[], drafts:[], show:false, draft:'', submitted:false, finished:false };
   drawDrill();
+}
+
+function drawTheoryChoices(choices) {
+  const byGroup = new Map();
+  for (const q of choices) {
+    const key = q.groupId || q.id;
+    if (!byGroup.has(key)) byGroup.set(key, []);
+    byGroup.get(key).push(q);
+  }
+  const groups = [...byGroup.values()];
+  const required = DRILL_CHOICE_TYPES.map(type => {
+    const candidates = groups.filter(group => group[0].type === type);
+    const linked = candidates.filter(group => group.length > 1);
+    return shuffle(linked.length ? linked : candidates)[0];
+  }).filter(Boolean);
+  const selected = [...required];
+  let spots = 80 - required.flat().length;
+  for (const group of shuffle(groups.filter(group => !required.includes(group)))) {
+    if (group.length > spots) continue;
+    selected.push(group);
+    spots -= group.length;
+    if (spots === 0) break;
+  }
+  return shuffle(selected).flat();
+}
+
+function uniqueDrillQuestions(items) {
+  const families = new Set();
+  const prompts = new Set();
+  return items.filter(q => {
+    const family = q.familyKey || q.id;
+    const options = q.options?.slice().sort().join('|') || '';
+    const prompt = `${q.region}|${q.context || ''}|${q.stem}|${options}`.normalize('NFKC').replace(/[\p{P}\p{Z}\s]/gu,'').toLowerCase();
+    if (families.has(family) || prompts.has(prompt)) return false;
+    families.add(family);
+    prompts.add(prompt);
+    return true;
+  });
 }
 
 function renderDrill() {
