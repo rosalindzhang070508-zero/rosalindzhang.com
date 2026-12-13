@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eff9fa">
+  <meta name="theme-color" content="#eff9fa" id="themeColor">
   <title>局部解剖学期末复习</title>
+  <script src="./theme.js"></script>
   <link rel="stylesheet" href="./anatomy.css">
 </head>
 <body>
@@ -17,6 +18,11 @@
         <div class="actions">
           <button class="button hero-button" type="button" data-action="resume" id="resume-button">开始复习</button>
           <a href="../../#anatomy-review" class="home-link" id="home-link" hidden>返回个人站</a>
+          <div class="theme-switcher" aria-label="显示模式" role="group" hidden>
+            <button class="theme-btn active" data-theme-choice="day" type="button" aria-pressed="true" aria-label="日间模式">☼ DAY</button>
+            <button class="theme-btn" data-theme-choice="system" type="button" aria-pressed="false" aria-label="跟随系统">◐ AUTO</button>
+            <button class="theme-btn" data-theme-choice="night" type="button" aria-pressed="false" aria-label="夜间模式">☾ NIGHT</button>
+          </div>
         </div>
       </div>
       <div class="hero-progress" aria-label="复习进度">
