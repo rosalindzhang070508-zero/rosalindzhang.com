@@ -45,6 +45,7 @@ const DRILL_CHAPTER = { neck: '第二章 颈部', thorax: '第三章 胸部', ab
 const DRILL_KINDS = new Map([
   ['paper','历年试卷'],['recalled','历年回忆题'],['exercise','资料原题 · 习题'],
   ['course','课程原题'],['practice','仿真练习'],['image','实验图片'],['schematic','结构模式图'],
+  ['lab-photo','实物标本图'],
 ]);
 const DRILL_ROUNDS = { lab: '实验全卷', theory: '理论全卷' };
 const DRILL_CHOICE_TYPES = ['A1', 'A2', 'A3', 'B1'];
@@ -75,7 +76,8 @@ function newDrillRound() {
   const theory = bank.map(q => q.type === 'Choice' ? { ...q, type:'A1' } : q)
     .filter(q => DRILL_CHOICE_TYPES.includes(q.type));
   const practice = theory.filter(q => ['course', 'exercise', 'practice'].includes(q.kind));
-  const pool = { past, photo:photos, atlas:diagrams, practice, short:written, lab:[...photos,...diagrams], theory:[...theory,...written] };
+  const lab = typeof LAB_ATLAS_QUESTIONS === 'undefined' ? [] : LAB_ATLAS_QUESTIONS;
+  const pool = { past, photo:photos, atlas:diagrams, practice, short:written, lab, theory:[...theory,...written] };
   let list = pool[mode].filter(q => region === 'all' || q.region === region);
   const paper = byId('drill-paper');
   const selection = paper.dataset.mode === mode ? paper.value : '';
@@ -87,15 +89,12 @@ function newDrillRound() {
   if (paper.value) list = list.filter(q => q.sourceGroup === paper.value);
   let empty = '这个筛选下没有题目。可切换考区或试卷。';
   if (mode === 'lab') {
-    if (photos.length && diagrams.length && list.length >= 50) {
-      const minimumPhotos = Math.max(1, 50 - diagrams.length);
-      const maximumPhotos = Math.min(49, photos.length);
-      const count = minimumPhotos + Math.floor(Math.random() * (maximumPhotos - minimumPhotos + 1));
-      list = shuffle([...shuffle(photos).slice(0,count),...shuffle(diagrams).slice(0,50-count)]);
-    } else {
-      empty = '实验全卷题量不足，可先分项练习。';
-      list = [];
-    }
+    const specimenPhotos = list.filter(q => q.media === 'photo' && q.image && q.marker);
+    const selected = Object.keys(DRILL_CHAPTER).flatMap(area =>
+      shuffle(specimenPhotos.filter(q => q.region === area)).slice(0,10)
+    );
+    list = selected.length === 50 ? shuffle(selected) : [];
+    empty = '暂时无法加载实验全卷，请刷新页面。';
   }
   if (mode === 'theory') {
     const choices = uniqueDrillQuestions(theory);
