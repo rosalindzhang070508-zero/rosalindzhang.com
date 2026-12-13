@@ -1,3 +1,18 @@
+@font-face {
+  font-family: RZSongti;
+  src: local("SimSun"), local("宋体"), local("Songti SC"), local("STSong");
+  font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F;
+}
+
+@font-face {
+  font-family: "Anatomy Noto Serif SC";
+  src: url("./fonts/noto-serif-sc.woff2") format("woff2");
+  font-weight: 400 750;
+  font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F;
+}
+
 :root {
   color-scheme: light;
   --aqua-splash: #85ced1;
@@ -27,7 +42,8 @@
   --hero: #123c4e;
   --radius: 16px;
   --shadow: 0 2px 5px rgb(15 53 69 / .05), 0 12px 26px rgb(15 53 69 / .08);
-  font: 16px/1.65 system-ui, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
+  --study-font: RZSongti, "Anatomy Noto Serif SC", system-ui, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
+  font: 16px/1.65 var(--study-font);
   color: var(--on-surface);
   background: var(--canvas);
 }
@@ -63,6 +79,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
+.section-guide[data-study-guide] a > span { font-family: var(--study-font); }
 button, input, select, textarea { font: inherit; color: inherit; }
 button, select, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
